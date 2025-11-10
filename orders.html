@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الطلبات - عالم اللورد</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #8B5CF6;
+            --secondary-color: #6D28D9;
+            --success-color: #10B981;
+            --warning-color: #F59E0B;
+            --danger-color: #EF4444;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #F3F4F6;
+            color: #1F2937;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 2rem;
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .order-steps {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+
+        .step {
+            text-align: center;
+            flex: 1;
+            position: relative;
+            z-index: 2;
+        }
+
+        .step-number {
+            width: 40px;
+            height: 40px;
+            background: #E5E7EB;
+            color: #6B7280;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 0.5rem;
+            font-weight: bold;
+        }
+
+        .step.active .step-number {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .step.completed .step-number {
+            background: var(--success-color);
+            color: white;
+        }
+
+        .step-line {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: #E5E7EB;
+            z-index: 1;
+        }
+
+        .order-form {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #D1D5DB;
+            border-radius: 6px;
+            font-size: 1rem;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.1);
+        }
+
+        .order-summary {
+            background: #F9FAFB;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+        }
+
+        .summary-total {
+            border-top: 2px solid #E5E7EB;
+            padding-top: 0.5rem;
+            margin-top: 0.5rem;
+            font-weight: bold;
+            font-size: 1.2rem;
+            color: var(--primary-color);
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: var(--primary-color);
+            color: white;
+            width: 100%;
+        }
+
+        .btn-primary:hover {
+            background: var(--secondary-color);
+            transform: translateY(-2px);
+        }
+
+        .lord-message {
+            background: #F9FAFB;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            border-right: 4px solid var(--primary-color);
+        }
+
+        .security-notice {
+            background: #FEF3C7;
+            border: 1px solid #F59E0B;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1><i class="fas fa-shopping-cart"></i> طلب جديد</h1>
+            <p>أكمل معلومات الطلب لتستلم خدمتك بأسرع وقت</p>
+        </div>
+
+        <div class="lord-message">
+            <p>اللورد: رحلة سريعة وآمنة! سنتأكد من وصول خدمتك في أسرع وقت ممكن! ⚡</p>
+        </div>
+
+        <div class="order-steps">
+            <div class="step-line"></div>
+            <div class="step completed">
+                <div class="step-number">1</div>
+                <div>اختيار الخدمة</div>
+            </div>
+            <div class="step active">
+                <div class="step-number">2</div>
+                <div>معلومات الطلب</div>
+            </div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <div>الدفع</div>
+            </div>
+            <div class="step">
+                <div class="step-number">4</div>
+                <div>التنفيذ</div>
+            </div>
+        </div>
+
+        <div class="security-notice">
+            <i class="fas fa-shield-alt"></i>
+            <strong>نظام آمن:</strong> جميع عمليات الدفع محمية بنظام تشفير متقدم
+        </div>
+
+        <form id="orderForm">
+            <div class="order-form">
+                <h2 style="margin-bottom: 1.5rem; color: var(--primary-color);">
+                    <i class="fas fa-info-circle"></i> معلومات الطلب
+                </h2>
+
+                <div class="form-group">
+                    <label for="gameSelect">اللعبة</label>
+                    <select id="gameSelect" class="form-control" required>
+                        <option value="">اختر اللعبة</option>
+                        <option value="freefire">فري فاير</option>
+                        <option value="pubg">ببجي موبايل</option>
+                        <option value="ml">موبايل ليجند</option>
+                        <option value="fifa">FIFA</option>
+                        <option value="tiktok">TikTok</option>
+                        <option value="pes">PES Mobile</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="packageSelect">الباقة</label>
+                    <select id="packageSelect" class="form-control" required>
+                        <option value="">اختر الباقة</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="accountType">نوع الحساب</label>
+                    <select id="accountType" class="form-control" required>
+                        <option value="account">حساب (Account)</option>
+                        <option value="id">معرف (ID)</option>
+                        <option value="qr">QR Code</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="gameId">معرف اللعبة / الحساب</label>
+                    <input type="text" id="gameId" class="form-control" placeholder="أدخل معرف اللعبة أو الحساب" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="playerName">اسم اللاعب (اختياري)</label>
+                    <input type="text" id="playerName" class="form-control" placeholder="أدخل اسم اللاعب في اللعبة">
+                </div>
+
+                <div class="form-group">
+                    <label for="phoneNumber">رقم الهاتف</label>
+                    <input type="tel" id="phoneNumber" class="form-control" placeholder="أدخل رقم الهاتف للتواصل" required>
+                </div>
+
+                <div class="order-summary">
+                    <h3 style="margin-bottom: 1rem; color: var(--primary-color);">ملخص الطلب</h3>
+                    <div class="summary-item">
+                        <span>الخدمة:</span>
+                        <span id="summaryService">-</span>
+                    </div>
+                    <div class="summary-item">
+                        <span>الباقة:</span>
+                        <span id="summaryPackage">-</span>
+                    </div>
+                    <div class="summary-item">
+                        <span>نوع الحساب:</span>
+                        <span id="summaryAccountType">-</span>
+                    </div>
+                    <div class="summary-item summary-total">
+                        <span>المجموع:</span>
+                        <span id="summaryTotal">- ج.م</span>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-credit-card"></i> المتابعة للدفع
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        // نظام الطلبات
+        const orderSystem = {
+            games: {
+                freefire: {
+                    name: "فري فاير",
+                    packages: [
+                        { name: "100 ألماس", price: 50 },
+                        { name: "310 ألماس", price: 145 },
+                        { name: "520 ألماس", price: 245 },
+                        { name: "1060 ألماس", price: 440 }
+                    ]
+                },
+                pubg: {
+                    name: "ببجي موبايل",
+                    packages: [
+                        { name: "60 UC", price: 55 },
+                        { name: "325 UC", price: 240 },
+                        { name: "660 UC", price: 465 },
+                        { name: "1800 UC", price: 1190 }
+                    ]
+                },
+                ml: {
+                    name: "موبايل ليجند",
+                    packages: [
+                        { name: "50 ماسة", price: 55 },
+                        { name: "150 ماسة", price: 145 },
+                        { name: "500 ماسة", price: 445 },
+                        { name: "1000 ماسة", price: 885 }
+                    ]
+                }
+            },
+            
+            updatePackageOptions: function(game) {
+                const packageSelect = document.getElementById('packageSelect');
+                packageSelect.innerHTML = '<option value="">اختر الباقة</option>';
+                
+                if (game && this.games[game]) {
+                    this.games[game].packages.forEach(pkg => {
+                        const option = document.createElement('option');
+                        option.value = pkg.name;
+                        option.textContent = `${pkg.name} - ${pkg.price} ج.م`;
+                        option.dataset.price = pkg.price;
+                        packageSelect.appendChild(option);
+                    });
+                }
+            },
+            
+            updateOrderSummary: function() {
+                const game = document.getElementById('gameSelect').value;
+                const package = document.getElementById('packageSelect');
+                const accountType = document.getElementById('accountType').value;
+                
+                if (game && package.value) {
+                    const selectedPackage = package.options[package.selectedIndex];
+                    const price = selectedPackage.dataset.price;
+                    
+                    document.getElementById('summaryService').textContent = this.games[game].name;
+                    document.getElementById('summaryPackage').textContent = package.value;
+                    document.getElementById('summaryAccountType').textContent = this.getAccountTypeName(accountType);
+                    document.getElementById('summaryTotal').textContent = `${price} ج.م`;
+                }
+            },
+            
+            getAccountTypeName: function(type) {
+                const types = {
+                    account: 'حساب (Account)',
+                    id: 'معرف (ID)',
+                    qr: 'QR Code'
+                };
+                return types[type] || '-';
+            },
+            
+            submitOrder: function(orderData) {
+                // محاكاة إرسال الطلب
+                console.log('Order submitted:', orderData);
+                
+                // عرض رسالة نجاح
+                alert(`اللورد: تم استلام طلبك بنجاح! 🎉\n\nرقم الطلب: #${Math.random().toString(36).substr(2, 9).toUpperCase()}\nسيتم تنفيذ طلبك خلال 15 دقيقة`);
+                
+                // توجيه لصفحة التأكيد
+                setTimeout(() => {
+                    window.location.href = 'profile.html';
+                }, 3000);
+            }
+        };
+
+        // event listeners
+        document.getElementById('gameSelect').addEventListener('change', function() {
+            orderSystem.updatePackageOptions(this.value);
+            orderSystem.updateOrderSummary();
+        });
+
+        document.getElementById('packageSelect').addEventListener('change', orderSystem.updateOrderSummary);
+        document.getElementById('accountType').addEventListener('change', orderSystem.updateOrderSummary);
+
+        document.getElementById('orderForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const orderData = {
+                game: document.getElementById('gameSelect').value,
+                package: document.getElementById('packageSelect').value,
+                accountType: document.getElementById('accountType').value,
+                gameId: document.getElementById('gameId').value,
+                playerName: document.getElementById('playerName').value,
+                phoneNumber: document.getElementById('phoneNumber').value
+            };
+            
+            // التحقق من صحة البيانات
+            if (!orderData.game || !orderData.package || !orderData.gameId || !orderData.phoneNumber) {
+                alert('اللورد: يرجى ملء جميع الحقول المطلوبة! 📝');
+                return;
+            }
+            
+            orderSystem.submitOrder(orderData);
+        });
+
+        // تحديث ملخص الطلب عند التحميل
+        document.addEventListener('DOMContentLoaded', orderSystem.updateOrderSummary);
+    </script>
+</body>
+</html>

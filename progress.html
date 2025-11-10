@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>التقدم والمستويات - عالم اللورد</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #8B5CF6;
+            --secondary-color: #6D28D9;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #F3F4F6;
+            color: #1F2937;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 2rem;
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .user-level {
+            font-size: 3rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .level-name {
+            font-size: 1.5rem;
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+        }
+
+        .progress-section {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+        }
+
+        .progress-container {
+            margin-bottom: 1.5rem;
+        }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+        }
+
+        .progress-bar {
+            height: 20px;
+            background: #E5E7EB;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            border-radius: 10px;
+            width: 65%;
+            position: relative;
+        }
+
+        .levels-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .level-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            border: 3px solid #E5E7EB;
+            transition: all 0.3s ease;
+        }
+
+        .level-card.current {
+            border-color: var(--primary-color);
+            transform: scale(1.05);
+        }
+
+        .level-card.achieved {
+            border-color: #10B981;
+        }
+
+        .level-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .achievements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .achievement-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .achievement-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        .achievement-locked .achievement-icon {
+            color: #9CA3AF;
+        }
+
+        .lord-message {
+            background: #F9FAFB;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            border-right: 4px solid var(--primary-color);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="user-level">المستوى 3</div>
+            <div class="level-name">المقاتل</div>
+            <p>أنت على بعد 35 نقطة من المستوى التالي!</p>
+        </div>
+
+        <div class="lord-message">
+            <p>اللورد: مهاراتك تتطور بسرعة! استمر في التقدم لتحصل على مكافآت حصرية! ⚔️</p>
+        </div>
+
+        <div class="progress-section">
+            <h2 style="margin-bottom: 1.5rem; color: var(--primary-color);">
+                <i class="fas fa-chart-line"></i> تقدمك الحالي
+            </h2>
+            
+            <div class="progress-container">
+                <div class="progress-info">
+                    <span>65 نقطة</span>
+                    <span>100 نقطة</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill"></div>
+                </div>
+            </div>
+
+            <div class="progress-info">
+                <div>
+                    <strong>النقاط الإجمالية:</strong> 65 نقطة
+                </div>
+                <div>
+                    <strong>المهام المكتملة:</strong> 12 مهمة
+                </div>
+                <div>
+                    <strong>الإنجازات:</strong> 3 إنجازات
+                </div>
+            </div>
+        </div>
+
+        <div class="progress-section">
+            <h2 style="margin-bottom: 1.5rem; color: var(--primary-color);">
+                <i class="fas fa-medal"></i> مستويات التقدم
+            </h2>
+            
+            <div class="levels-grid">
+                <div class="level-card achieved">
+                    <div class="level-number">1</div>
+                    <h3>المبتدئ</h3>
+                    <p>0 نقطة</p>
+                    <div style="margin-top: 1rem;">
+                        <i class="fas fa-check-circle" style="color: #10B981;"></i>
+                        <span>مكتمل</span>
+                    </div>
+                </div>
+
+                <div class="level-card achieved">
+                    <div class="level-number">2</div>
+                    <h3>المتدرب</h3>
+                    <p>50 نقطة</p>
+                    <div style="margin-top: 1rem;">
+                        <i class="fas fa-check-circle" style="color: #10B981;"></i>
+                        <span>مكتمل</span>
+                    </div>
+                </div>
+
+                <div class="level-card current">
+                    <div class="level-number">3</div>
+                    <h3>المقاتل</h3>
+                    <p>100 نقطة</p>
+                    <div style="margin-top: 1rem;">
+                        <i class="fas fa-running" style="color: var(--primary-color);"></i>
+                        <span>جاري التقدم</span>
+                    </div>
+                </div>
+
+                <div class="level-card">
+                    <div class="level-number">4</div>
+                    <h3>البطل</h3>
+                    <p>300 نقطة</p>
+                    <div style="margin-top: 1rem;">
+                        <i class="fas fa-lock" style="color: #9CA3AF;"></i>
+                        <span>مقفل</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="progress-section">
+            <h2 style="margin-bottom: 1.5rem; color: var(--primary-color);">
+                <i class="fas fa-trophy"></i> إنجازاتك
+            </h2>
+            
+            <div class="achievements-grid">
+                <div class="achievement-card">
+                    <div class="achievement-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <h3>أول طلب</h3>
+                    <p>أكمل أول طلب لك</p>
+                    <div style="margin-top: 1rem; color: #10B981;">
+                        <i class="fas fa-check-circle"></i>
+                        <span>مكتمل</span>
+                    </div>
+                </div>
+
+                <div class="achievement-card">
+                    <div class="achievement-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>مشارك نشط</h3>
+                    <p>شارك الموقع 5 مرات</p>
+                    <div style="margin-top: 1rem; color: #10B981;">
+                        <i class="fas fa-check-circle"></i>
+                        <span>مكتمل</span>
+                    </div>
+                </div>
+
+                <div class="achievement-card">
+                    <div class="achievement-icon">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <h3>مساهم متميز</h3>
+                    <p>اكتب 10 تعليقات</p>
+                    <div style="margin-top: 1rem; color: var(--primary-color);">
+                        <i class="fas fa-clock"></i>
+                        <span>7/10</span>
+                    </div>
+                </div>
+
+                <div class="achievement-card achievement-locked">
+                    <div class="achievement-icon">
+                        <i class="fas fa-crown"></i>
+                    </div>
+                    <h3>الأسطورة</h3>
+                    <p>الوصول للمستوى 5</p>
+                    <div style="margin-top: 1rem; color: #9CA3AF;">
+                        <i class="fas fa-lock"></i>
+                        <span>مقفل</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // نظام التقدم والمستويات
+        const progressSystem = {
+            userLevel: 3,
+            userPoints: 65,
+            nextLevelPoints: 100,
+            
+            levels: [
+                { level: 1, name: "المبتدئ", points: 0, rewards: ["10 نقاط"] },
+                { level: 2, name: "المتدرب", points: 50, rewards: ["20 نقطة", "خصم 5%"] },
+                { level: 3, name: "المقاتل", points: 100, rewards: ["50 نقطة", "خصم 10%"] },
+                { level: 4, name: "البطل", points: 300, rewards: ["100 نقطة", "خصم 15%"] },
+                { level: 5, name: "الأسطورة", points: 1000, rewards: ["200 نقطة", "خصم 20%", "كود مميز"] }
+            ],
+            
+            calculateProgress: function() {
+                const currentLevel = this.levels[this.userLevel - 1];
+                const nextLevel = this.levels[this.userLevel];
+                
+                if (nextLevel) {
+                    const pointsInCurrentLevel = this.userPoints - currentLevel.points;
+                    const pointsNeededForNextLevel = nextLevel.points - currentLevel.points;
+                    return (pointsInCurrentLevel / pointsNeededForNextLevel) * 100;
+                }
+                return 100;
+            },
+            
+            updateProgressBar: function() {
+                const progress = this.calculateProgress();
+                document.querySelector('.progress-fill').style.width = `${progress}%`;
+                
+                // تحديث النص
+                document.querySelector('.progress-info span:first-child').textContent = `${this.userPoints} نقطة`;
+                
+                const nextLevel = this.levels[this.userLevel];
+                if (nextLevel) {
+                    document.querySelector('.progress-info span:last-child').textContent = `${nextLevel.points} نقطة`;
+                }
+            }
+        };
+
+        // تهيئة النظام
+        document.addEventListener('DOMContentLoaded', function() {
+            progressSystem.updateProgressBar();
+            
+            // محاكاة إضافة نقاط
+            setTimeout(() => {
+                progressSystem.userPoints += 5;
+                progressSystem.updateProgressBar();
+                
+                const lordMessage = document.querySelector('.lord-message p');
+                lordMessage.textContent = "اللورد: أحسنت! لقد ربحت 5 نقاط إضافية! استمر في التقدم! 🎉";
+            }, 3000);
+        });
+    </script>
+</body>
+</html>

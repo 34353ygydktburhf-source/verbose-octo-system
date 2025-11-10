@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تسجيل الدخول - عالم اللورد</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #8B5CF6;
+            --secondary-color: #6D28D9;
+            --dark-color: #1F2937;
+            --light-color: #F9FAFB;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .login-container {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 400px;
+            overflow: hidden;
+        }
+
+        .login-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .lord-avatar {
+            width: 80px;
+            height: 80px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-size: 2rem;
+        }
+
+        .login-header h1 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .login-body {
+            padding: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--dark-color);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #E5E7EB;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.1);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(139, 92, 246, 0.4);
+        }
+
+        .login-footer {
+            text-align: center;
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #E5E7EB;
+        }
+
+        .login-footer a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .lord-message {
+            background: #F9FAFB;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            border-right: 4px solid var(--primary-color);
+        }
+
+        .lord-signature {
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-top: 0.5rem;
+        }
+
+        .admin-code {
+            background: #FFFBEB;
+            border: 1px solid #F59E0B;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+        }
+
+        .admin-code h4 {
+            color: #D97706;
+            margin-bottom: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-header">
+            <div class="lord-avatar">
+                <i class="fas fa-crown"></i>
+            </div>
+            <h1>مرحباً بعودتك!</h1>
+            <p>سجل دخولك لتستأنف مغامرتك</p>
+        </div>
+
+        <div class="login-body">
+            <div class="lord-message">
+                <p>اللورد: أهلاً بعودة البطل! العالم ينتظر إنجازاتك الجديدة! 🚀</p>
+                <p class="lord-signature">- اللورد</p>
+            </div>
+
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="username"><i class="fas fa-user"></i> اسم المستخدم</label>
+                    <input type="text" id="username" class="form-control" placeholder="أدخل اسم المستخدم" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password"><i class="fas fa-lock"></i> كلمة المرور</label>
+                    <input type="password" id="password" class="form-control" placeholder="أدخل كلمة المرور" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="userType"><i class="fas fa-user-tag"></i> نوع الحساب</label>
+                    <select id="userType" class="form-control">
+                        <option value="user">مستخدم عادي</option>
+                        <option value="admin">مشرف</option>
+                        <option value="superadmin">مالك</option>
+                    </select>
+                </div>
+
+                <div class="admin-code" id="adminCodeSection" style="display: none;">
+                    <h4><i class="fas fa-shield-alt"></i> كود التحقق للمشرفين</h4>
+                    <input type="text" id="adminCode" class="form-control" placeholder="أدخل كود التحقق">
+                    <small style="color: #D97706; display: block; margin-top: 0.5rem;">
+                        <i class="fas fa-info-circle"></i> هذا الكود صالح لـ24 ساعة فقط
+                    </small>
+                </div>
+
+                <button type="submit" class="btn">
+                    <i class="fas fa-sign-in-alt"></i> تسجيل الدخول
+                </button>
+            </form>
+
+            <div class="login-footer">
+                <p>ليس لديك حساب؟ <a href="#">سجل الآن</a></p>
+                <p><a href="#">نسيت كلمة المرور؟</a></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('userType').addEventListener('change', function() {
+            const adminCodeSection = document.getElementById('adminCodeSection');
+            if (this.value === 'admin' || this.value === 'superadmin') {
+                adminCodeSection.style.display = 'block';
+            } else {
+                adminCodeSection.style.display = 'none';
+            }
+        });
+
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const username = document.getElementById('username').value;
+            const userType = document.getElementById('userType').value;
+            
+            // محاكاة عملية تسجيل الدخول
+            const lordMessages = {
+                user: "أهلاً بعودة البطل! استعد للمغامرات الجديدة! ⚔️",
+                admin: "مرحباً أيها المشرف! النظام ينتظر إدارتك! 🛡️",
+                superadmin: "أهلاً سيادة المالك! العالم بين يديك! 👑"
+            };
+            
+            alert(`اللورد: ${lordMessages[userType]}`);
+            
+            // توجيه حسب نوع المستخدم
+            setTimeout(() => {
+                if (userType === 'user') {
+                    window.location.href = 'index.html';
+                } else {
+                    window.location.href = 'admin.html';
+                }
+            }, 1000);
+        });
+
+        // نظام التحقق من الأكواد
+        const adminCodes = {
+            validCodes: ['ADMIN2024', 'SUPER123', 'LORDCODE'],
+            usedCodes: [],
+            expiryTime: 24 * 60 * 60 * 1000 // 24 ساعة
+        };
+
+        function validateAdminCode(code) {
+            if (adminCodes.usedCodes.includes(code)) {
+                return { valid: false, message: "اللورد: هذا الكود مستخدم مسبقاً! 🔄" };
+            }
+            
+            if (!adminCodes.validCodes.includes(code)) {
+                return { valid: false, message: "اللورد: كود تحقق غير صحيح! ⚠️" };
+            }
+            
+            // حفظ الكود المستخدم
+            adminCodes.usedCodes.push(code);
+            setTimeout(() => {
+                const index = adminCodes.usedCodes.indexOf(code);
+                if (index > -1) {
+                    adminCodes.usedCodes.splice(index, 1);
+                }
+            }, adminCodes.expiryTime);
+            
+            return { valid: true, message: "اللورد: تم التحقق بنجاح! ✅" };
+        }
+    </script>
+</body>
+</html>

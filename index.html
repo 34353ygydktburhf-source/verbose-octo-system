@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>متجر الألعاب - عالم اللورد</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #8B5CF6;
+            --secondary-color: #6D28D9;
+            --accent-color: #A78BFA;
+            --dark-color: #1F2937;
+            --light-color: #F9FAFB;
+            --success-color: #10B981;
+            --warning-color: #F59E0B;
+            --danger-color: #EF4444;
+            --text-color: #374151;
+            --border-radius: 12px;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #F3F4F6;
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 1rem 0;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            font-size: 2rem;
+        }
+
+        .logo h1 {
+            font-size: 1.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            padding: 0.5rem 1rem;
+            border-radius: var(--border-radius);
+        }
+
+        .nav-links a:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .user-actions {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 0.5rem 1.5rem;
+            border: none;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background-color: white;
+            color: var(--primary-color);
+        }
+
+        .btn-primary:hover {
+            background-color: #f0f0f0;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-outline:hover {
+            background-color: white;
+            color: var(--primary-color);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(139, 92, 246, 0.9), rgba(109, 40, 217, 0.9)), url('https://images.unsplash.com/photo-1542751371-adc38448a05e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 4rem 0;
+            text-align: center;
+            border-radius: 0 0 var(--border-radius) var(--border-radius);
+            margin-bottom: 2rem;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        /* Lord Character Section */
+        .lord-section {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .lord-avatar {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: white;
+            flex-shrink: 0;
+        }
+
+        .lord-message {
+            flex: 1;
+        }
+
+        .lord-message h3 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .lord-message p {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+        }
+
+        .lord-signature {
+            font-weight: bold;
+            color: var(--secondary-color);
+        }
+
+        /* Tasks & Rewards Section */
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--dark-color);
+        }
+
+        .section-title i {
+            color: var(--primary-color);
+        }
+
+        .tasks-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .task-card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .task-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        .task-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .task-title {
+            font-weight: 600;
+            color: var(--dark-color);
+        }
+
+        .task-points {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .task-description {
+            margin-bottom: 1rem;
+            color: var(--text-color);
+        }
+
+        .task-progress {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .progress-bar {
+            flex: 1;
+            height: 8px;
+            background-color: #E5E7EB;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background-color: var(--success-color);
+            border-radius: 4px;
+        }
+
+        .task-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .btn-task {
+            padding: 0.5rem 1rem;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 600;
+        }
+
+        .btn-task:hover {
+            background-color: var(--secondary-color);
+        }
+
+        .btn-task:disabled {
+            background-color: #9CA3AF;
+            cursor: not-allowed;
+        }
+
+        /* Games Section */
+        .games-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .game-card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .game-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .game-image {
+            height: 150px;
+            background-color: var(--dark-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+        }
+
+        .game-content {
+            padding: 1.5rem;
+        }
+
+        .game-title {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--dark-color);
+        }
+
+        .game-description {
+            color: var(--text-color);
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .game-pricing {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .price {
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        /* Notifications Section */
+        .notifications-container {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            margin-bottom: 2rem;
+        }
+
+        .notification {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            padding: 1rem;
+            border-bottom: 1px solid #E5E7EB;
+        }
+
+        .notification:last-child {
+            border-bottom: none;
+        }
+
+        .notification-icon {
+            width: 40px;
+            height: 40px;
+            background-color: var(--accent-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            flex-shrink: 0;
+        }
+
+        .notification-content {
+            flex: 1;
+        }
+
+        .notification-title {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .notification-message {
+            color: var(--text-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .notification-lord {
+            font-style: italic;
+            color: var(--primary-color);
+            font-weight: 500;
+        }
+
+        .notification-time {
+            font-size: 0.8rem;
+            color: #9CA3AF;
+        }
+
+        /* Progress Section */
+        .progress-section {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            margin-bottom: 2rem;
+        }
+
+        .level-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .current-level {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .next-level {
+            color: var(--text-color);
+        }
+
+        .progress-container {
+            margin-bottom: 1.5rem;
+        }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+        }
+
+        .progress-bar-large {
+            height: 12px;
+            background-color: #E5E7EB;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .progress-fill-large {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+            border-radius: 6px;
+            width: 65%;
+        }
+
+        .rewards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .reward-card {
+            background-color: #F9FAFB;
+            border-radius: var(--border-radius);
+            padding: 1rem;
+            text-align: center;
+            border: 2px solid #E5E7EB;
+            transition: var(--transition);
+        }
+
+        .reward-card.active {
+            border-color: var(--primary-color);
+            background-color: rgba(139, 92, 246, 0.05);
+        }
+
+        .reward-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+        }
+
+        .reward-name {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .reward-description {
+            font-size: 0.8rem;
+            color: var(--text-color);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 3rem 0 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-column h3 {
+            margin-bottom: 1rem;
+            color: var(--accent-color);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-links a {
+            color: #D1D5DB;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid #374151;
+            color: #9CA3AF;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .lord-section {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .hero h2 {
+                font-size: 2rem;
+            }
+
+            .tasks-container, .games-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-crown"></i>
+                    <h1>عالم اللورد</h1>
+                </div>
+                <nav class="nav-links">
+                    <a href="#"><i class="fas fa-home"></i> الرئيسية</a>
+                    <a href="#"><i class="fas fa-gamepad"></i> الألعاب</a>
+                    <a href="#"><i class="fas fa-tasks"></i> المهام</a>
+                    <a href="#"><i class="fas fa-gift"></i> المكافآت</a>
+                    <a href="#"><i class="fas fa-user"></i> الملف الشخصي</a>
+                </nav>
+                <div class="user-actions">
+                    <button class="btn btn-outline"><i class="fas fa-bell"></i> الإشعارات</button>
+                    <button class="btn btn-primary"><i class="fas fa-sign-in-alt"></i> تسجيل الدخول</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h2>مرحباً في عالم الألعاب المتكامل</h2>
+                <p>استمتع بأفضل العروض والمهام مع شخصية اللورد التي ترافقك في رحلتك</p>
+                <button class="btn btn-primary"><i class="fas fa-rocket"></i> ابدأ المغامرة</button>
+            </div>
+        </div>
+    </section>
+
+    <div class="container">
+        <!-- Lord Character Section -->
+        <section class="lord-section">
+            <div class="lord-avatar">
+                <i class="fas fa-crown"></i>
+            </div>
+            <div class="lord-message">
+                <h3>اللورد: قائد عالم الألعاب</h3>
+                <p>أهلاً بك في عالم الأبطال! مستعد للمغامرة؟ لقد أعددنا لك تحديات رائعة ومكافآت مذهلة. استمر في التقدم وارتقِ بمستواك لتحصل على أفضل العروض!</p>
+                <p class="lord-signature">- اللورد</p>
+            </div>
+        </section>
+
+        <!-- Tasks & Rewards Section -->
+        <section>
+            <h2 class="section-title"><i class="fas fa-tasks"></i> المهام والمكافآت</h2>
+            <div class="tasks-container">
+                <!-- Daily Tasks -->
+                <div class="task-card">
+                    <div class="task-header">
+                        <h3 class="task-title">سجل دخول يومي</h3>
+                        <span class="task-points">5 نقاط</span>
+                    </div>
+                    <p class="task-description">سجل دخولك اليومي للموقع لتحصل على نقاط مكافأة</p>
+                    <div class="task-progress">
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 100%"></div>
+                        </div>
+                        <span>مكتمل</span>
+                    </div>
+                    <div class="task-actions">
+                        <button class="btn-task" disabled>مكتمل</button>
+                        <span class="notification-lord">اللورد: بداية رائعة! 🌅</span>
+                    </div>
+                </div>
+
+                <!-- Share Task -->
+                <div class="task-card">
+                    <div class="task-header">
+                        <h3 class="task-title">شارك الموقع</h3>
+                        <span class="task-points">10 نقاط</span>
+                    </div>
+                    <p class="task-description">شارك رابط الموقع مع صديق جديد لتحصل على نقاط إضافية</p>
+                    <div class="task-progress">
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 0%"></div>
+                        </div>
+                        <span>0/1</span>
+                    </div>
+                    <div class="task-actions">
+                        <button class="btn-task">ابدأ المهمة</button>
+                        <span class="notification-lord">اللورد: المزيد من الأصدقاء! 👥</span>
+                    </div>
+                </div>
+
+                <!-- Comment Task -->
+                <div class="task-card">
+                    <div class="task-header">
+                        <h3 class="task-title">اكتب تعليق</h3>
+                        <span class="task-points">15 نقطة</span>
+                    </div>
+                    <p class="task-description">شارك رأيك في إحدى الخدمات لتحصل على نقاط إضافية</p>
+                    <div class="task-progress">
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 0%"></div>
+                        </div>
+                        <span>0/1</span>
+                    </div>
+                    <div class="task-actions">
+                        <button class="btn-task">ابدأ المهمة</button>
+                        <span class="notification-lord">اللورد: رأيك يهمنا! 💬</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Progress Section -->
+        <section class="progress-section">
+            <h2 class="section-title"><i class="fas fa-chart-line"></i> تقدمك ومستواك</h2>
+            <div class="level-info">
+                <div class="current-level">المستوى 3 - المقاتل</div>
+                <div class="next-level">المستوى التالي: 4 - البطل (100 نقطة)</div>
+            </div>
+            <div class="progress-container">
+                <div class="progress-info">
+                    <span>65 نقطة</span>
+                    <span>100 نقطة</span>
+                </div>
+                <div class="progress-bar-large">
+                    <div class="progress-fill-large"></div>
+                </div>
+            </div>
+            <p class="notification-lord">اللورد: مهاراتك تتطور بسرعة! أنت على بعد 35 نقطة من المستوى التالي! ⚔️</p>
+
+            <h3 style="margin: 1.5rem 0 1rem;">مكافآت المستوى</h3>
+            <div class="rewards-container">
+                <div class="reward-card active">
+                    <div class="reward-icon"><i class="fas fa-gem"></i></div>
+                    <div class="reward-name">10 نقاط</div>
+                    <div class="reward-description">مكافأة فورية</div>
+                </div>
+                <div class="reward-card">
+                    <div class="reward-icon"><i class="fas fa-tag"></i></div>
+                    <div class="reward-name">خصم 5%</div>
+                    <div class="reward-description">على مشترياتك القادمة</div>
+                </div>
+                <div class="reward-card">
+                    <div class="reward-icon"><i class="fas fa-medal"></i></div>
+                    <div class="reward-name">شارة المقاتل</div>
+                    <div class="reward-description">شارة خاصة في ملفك</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Games Section -->
+        <section>
+            <h2 class="section-title"><i class="fas fa-gamepad"></i> الألعاب المتاحة</h2>
+            <div class="games-container">
+                <!-- Free Fire -->
+                <div class="game-card">
+                    <div class="game-image" style="background: linear-gradient(135deg, #FF6B35, #F7931E);">
+                        <i class="fas fa-fire"></i>
+                    </div>
+                    <div class="game-content">
+                        <h3 class="game-title">فري فاير</h3>
+                        <p class="game-description">شحن ألماس للعبة فري فاير بالاكونت أو بالايدي</p>
+                        <div class="game-pricing">
+                            <span class="price">من 50 ج.م</span>
+                            <button class="btn-task">اطلب الآن</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PUBG -->
+                <div class="game-card">
+                    <div class="game-image" style="background: linear-gradient(135deg, #4A90E2, #7B68EE);">
+                        <i class="fas fa-crosshairs"></i>
+                    </div>
+                    <div class="game-content">
+                        <h3 class="game-title">ببجي موبايل</h3>
+                        <p class="game-description">شحن UC للعبة ببجي بالايدي أو QR</p>
+                        <div class="game-pricing">
+                            <span class="price">من 30 ج.م</span>
+                            <button class="btn-task">اطلب الآن</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mobile Legends -->
+                <div class="game-card">
+                    <div class="game-image" style="background: linear-gradient(135deg, #FF4081, #E040FB);">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <div class="game-content">
+                        <h3 class="game-title">موبايل ليجند</h3>
+                        <p class="game-description">شحن ماسات للعبة موبايل ليجند</p>
+                        <div class="game-pricing">
+                            <span class="price">من 55 ج.م</span>
+                            <button class="btn-task">اطلب الآن</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FIFA -->
+                <div class="game-card">
+                    <div class="game-image" style="background: linear-gradient(135deg, #00C853, #64DD17);">
+                        <i class="fas fa-futbol"></i>
+                    </div>
+                    <div class="game-content">
+                        <h3 class="game-title">FIFA</h3>
+                        <p class="game-description">كوبونات FIFA ونقاط الفريق</p>
+                        <div class="game-pricing">
+                            <span class="price">من 55 ج.م</span>
+                            <button class="btn-task">اطلب الآن</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Notifications Section -->
+        <section>
+            <h2 class="section-title"><i class="fas fa-bell"></i> إشعارات اللورد</h2>
+            <div class="notifications-container">
+                <div class="notification">
+                    <div class="notification-icon">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <div class="notification-content">
+                        <h3 class="notification-title">تهانينا! مستوى جديد!</h3>
+                        <p class="notification-message">لقد وصلت للمستوى 3! المقاتل</p>
+                        <p class="notification-lord">اللورد: إنجاز رائع! استمر في التقدم! 🚀</p>
+                        <div class="notification-time">منذ 2 دقيقة</div>
+                    </div>
+                </div>
+                <div class="notification">
+                    <div class="notification-icon">
+                        <i class="fas fa-gift"></i>
+                    </div>
+                    <div class="notification-content">
+                        <h3 class="notification-title">مكافأة جديدة!</h3>
+                        <p class="notification-message">لقد ربحت 10 نقاط مكافأة!</p>
+                        <p class="notification-lord">اللورد: مبروك! استمتع بمكافأتك! 🎉</p>
+                        <div class="notification-time">منذ 1 ساعة</div>
+                    </div>
+                </div>
+                <div class="notification">
+                    <div class="notification-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <div class="notification-content">
+                        <h3 class="notification-title">عرض حصري!</h3>
+                        <p class="notification-message">خصم 10% على جميع مشتريات فري فاير اليوم!</p>
+                        <p class="notification-lord">اللورد: هذه الهدية مني لك! استفد منها الآن! 🎁</p>
+                        <div class="notification-time">منذ 5 ساعات</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>عالم اللورد</h3>
+                    <p>أفضل متجر ألعاب إلكتروني مع نظام مكافآت متكامل وشخصية اللورد التي ترافقك في رحلتك.</p>
+                </div>
+                <div class="footer-column">
+                    <h3>روابط سريعة</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">الرئيسية</a></li>
+                        <li><a href="#">الألعاب</a></li>
+                        <li><a href="#">المهام</a></li>
+                        <li><a href="#">المكافآت</a></li>
+                        <li><a href="#">الملف الشخصي</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>الدعم</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">الأسئلة الشائعة</a></li>
+                        <li><a href="#">اتصل بنا</a></li>
+                        <li><a href="#">الشروط والأحكام</a></li>
+                        <li><a href="#">سياسة الخصوصية</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>تابعنا</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fab fa-facebook"></i> فيسبوك</a></li>
+                        <li><a href="#"><i class="fab fa-twitter"></i> تويتر</a></li>
+                        <li><a href="#"><i class="fab fa-instagram"></i> انستجرام</a></li>
+                        <li><a href="#"><i class="fab fa-youtube"></i> يوتيوب</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>جميع الحقوق محفوظة &copy; 2023 عالم اللورد</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Lord Character System
+        const lordCharacter = {
+            name: "اللورد",
+            title: "قائد عالم الألعاب",
+            theme_color: "#8B5CF6",
+            
+            personality: {
+                tone: "ودود، محفز، خبير",
+                style: "ملهم ومشجع",
+                signature_phrases: [
+                    "أهلاً بك في عالم الأبطال!",
+                    "مستعد للمغامرة؟",
+                    "إنجاز رائع!",
+                    "أنت تستحق الأفضل!"
+                ]
+            }
+        };
+
+        // Anti-Fraud System
+        const antiFraudSystem = {
+            gift_codes: {
+                unique_per_user: true,
+                ip_tracking: true,
+                device_fingerprinting: true,
+                time_between_uses: "24 ساعة",
+                max_uses_per_ip: 3
+            },
+            
+            validation: {
+                real_time_validation: true,
+                duplicate_detection: true,
+                suspicious_patterns: true,
+                automatic_blocking: true
+            }
+        };
+
+        // Task System
+        const taskSystem = {
+            task_types: {
+                daily: {
+                    refresh: "كل 24 ساعة",
+                    max_tasks: 5,
+                    auto_reset: true
+                },
+                weekly: {
+                    refresh: "كل أسبوع",
+                    max_tasks: 10,
+                    auto_reset: true
+                }
+            }
+        };
+
+        // Level System
+        const levelSystem = {
+            levels: [
+                { level: 1, name: "المبتدئ", points_required: 0 },
+                { level: 2, name: "المقاتل", points_required: 100 },
+                { level: 3, name: "البطل", points_required: 300 },
+                { level: 4, name: "المحترف", points_required: 600 },
+                { level: 5, name: "الأسطورة", points_required: 1000 }
+            ]
+        };
+
+        // Initialize systems
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('نظام متجر الألعاب مع شخصية اللورد جاهز للعمل!');
+            
+            // Simulate task completion
+            const taskButtons = document.querySelectorAll('.btn-task:not(:disabled)');
+            taskButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const taskCard = this.closest('.task-card');
+                    const progressFill = taskCard.querySelector('.progress-fill');
+                    const progressText = taskCard.querySelector('.task-progress span:last-child');
+                    
+                    // Update progress
+                    progressFill.style.width = '100%';
+                    progressText.textContent = 'مكتمل';
+                    
+                    // Disable button
+                    this.disabled = true;
+                    this.textContent = 'مكتمل';
+                    
+                    // Show success message
+                    alert('اللورد: أحسنت! لقد أكملت المهمة بنجاح! 🎉');
+                });
+            });
+        });
+    </script>
+</body>
+</html>

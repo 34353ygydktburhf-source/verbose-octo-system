@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>جولة الترحيب - عالم اللورد</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #8B5CF6;
+            --secondary-color: #6D28D9;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .tour-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 500px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .tour-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 2rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .lord-avatar {
+            width: 100px;
+            height: 100px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-size: 3rem;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+
+        .tour-content {
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .step-indicators {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .step-indicator {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #E5E7EB;
+            transition: all 0.3s ease;
+        }
+
+        .step-indicator.active {
+            background: var(--primary-color);
+            transform: scale(1.2);
+        }
+
+        .step-content {
+            min-height: 200px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .step-icon {
+            font-size: 4rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .step-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            color: var(--dark-color);
+        }
+
+        .step-description {
+            color: #6B7280;
+            line-height: 1.6;
+            margin-bottom: 2rem;
+        }
+
+        .tour-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            flex: 1;
+        }
+
+        .btn-primary {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--secondary-color);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: #F3F4F6;
+            color: #6B7280;
+        }
+
+        .btn-secondary:hover {
+            background: #E5E7EB;
+        }
+
+        .lord-message {
+            background: #F9FAFB;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            border-right: 4px solid var(--primary-color);
+            text-align: right;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .feature-item {
+            text-align: center;
+            padding: 1rem;
+            background: #F9FAFB;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .feature-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .feature-icon {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .completion-screen {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .completion-icon {
+            font-size: 5rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            animation: celebrate 1s ease-in-out;
+        }
+
+        @keyframes celebrate {
+            0% { transform: scale(0); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+
+        .reward-badge {
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            display: inline-block;
+            margin: 1rem 0;
+            font-weight: bold;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+    <div class="tour-container">
+        <div class="tour-header">
+            <div class="lord-avatar">
+                <i class="fas fa-crown"></i>
+            </div>
+            <h1>أهلاً بك في عالم اللورد!</h1>
+            <p>جولة تعريفية لمغامرتك الجديدة</p>
+        </div>
+
+        <div class="tour-content">
+            <!-- الخطوة 1 -->
+            <div class="step-content" id="step1">
+                <div class="step-icon">
+                    <i class="fas fa-gamepad"></i>
+                </div>
+                <h2 class="step-title">عالم الألعاب بين يديك</h2>
+                <p class="step-description">
+                    اكتشف أفضل خدمات شحن الألعاب بأفضل الأسعار. 
+                    من فري فاير إلى ببجي وكل ما بينهما!
+                </p>
+                <div class="lord-message">
+                    اللورد: أهلاً بك في عالم الأبطال! هنا تبدأ مغامرتك الحقيقية! 🎮
+                </div>
+            </div>
+
+            <!-- الخطوة 2 -->
+            <div class="step-content" id="step2" style="display: none;">
+                <div class="step-icon">
+                    <i class="fas fa-tasks"></i>
+                </div>
+                <h2 class="step-title">المهام والمكافآت</h2>
+                <p class="step-description">
+                    أكمل المهام اليومية والأسبوعية لتربح نقاطاً ومكافآت حصرية. 
+                    كل تحدي يقربك من المستوى التالي!
+                </p>
+                <div class="features-grid">
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div>مهام يومية</div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <div>إنجازات دائمة</div>
+                    </div>
+                </div>
+                <div class="lord-message">
+                    اللورد: التحديات تصنع الأبطال! استعد للتفوق! ⚡
+                </div>
+            </div>
+
+            <!-- الخطوة 3 -->
+            <div class="step-content" id="step3" style="display: none;">
+                <div class="step-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <h2 class="step-title">تقدم ومستويات</h2>
+                <p class="step-description">
+                    ارتقِ بمستواك من مبتدئ إلى أسطورة! كل مستوى يفتح لك مزايا 
+                    ومكافآت حصرية من اللورد شخصياً!
+                </p>
+                <div class="features-grid">
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-medal"></i>
+                        </div>
+                        <div>5 مستويات</div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-gift"></i>
+                        </div>
+                        <div>مكافآت حصرية</div>
+                    </div>
+                </div>
+                <div class="lord-message">
+                    اللورد: كل خطوة تقربك من العظمة! استمر! 🏆
+                </div>
+            </div>
+
+            <!-- الخطوة 4 -->
+            <div class="step-content" id="step4" style="display: none;">
+                <div class="step-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h2 class="step-title">نظام آمن ومحمي</h2>
+                <p class="step-description">
+                    نظام متكامل لمنع الغش والتحقق من الأكواد. 
+                    نحميك ونحمي المجتمع لضمان تجربة عادلة للجميع!
+                </p>
+                <div class="features-grid">
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-fingerprint"></i>
+                        </div>
+                        <div>تحقق متقدم</div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-user-shield"></i>
+                        </div>
+                        <div>حماية من الغش</div>
+                    </div>
+                </div>
+                <div class="lord-message">
+                    اللورد: الأمان أولوية! نحمي مغامرتك! 🛡️
+                </div>
+            </div>
+
+            <!-- شاشة الإكمال -->
+            <div class="completion-screen" id="completionScreen" style="display: none;">
+                <div class="completion-icon">
+                    <i class="fas fa-party-horn"></i>
+                </div>
+                <h2 class="step-title">تهانينا!</h2>
+                <p class="step-description">
+                    لقد أكملت جولة التعريفية بنجاح! 
+                    أنت الآن جاهز لبدء مغامرتك في عالم اللورد!
+                </p>
+                
+                <div class="reward-badge">
+                    <i class="fas fa-gift"></i>
+                    مكافأة الترحيب: 25 نقطة!
+                </div>
+
+                <div class="lord-message">
+                    اللورد: أهلاً بالبطل الجديد! العالم ينتظر إنجازاتك! 
+                    ابدأ رحلتك الآن واستمتع بأفضل العروض! 🚀
+                </div>
+            </div>
+
+            <!-- مؤشرات الخطوات -->
+            <div class="step-indicators">
+                <div class="step-indicator active" data-step="1"></div>
+                <div class="step-indicator" data-step="2"></div>
+                <div class="step-indicator" data-step="3"></div>
+                <div class="step-indicator" data-step="4"></div>
+            </div>
+
+            <!-- أزرار التنقل -->
+            <div class="tour-actions">
+                <button class="btn btn-secondary" id="prevBtn" style="display: none;">
+                    <i class="fas fa-arrow-right"></i> السابق
+                </button>
+                <button class="btn btn-primary" id="nextBtn">
+                    التالي <i class="fas fa-arrow-left"></i>
+                </button>
+                <button class="btn btn-primary" id="startBtn" style="display: none;">
+                    ابدأ المغامرة <i class="fas fa-rocket"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // نظام جولة الترحيب
+        const welcomeTour = {
+            currentStep: 1,
+            totalSteps: 4,
+            
+            init: function() {
+                this.updateUI();
+                this.setupEventListeners();
+            },
+            
+            nextStep: function() {
+                if (this.currentStep < this.totalSteps) {
+                    this.currentStep++;
+                    this.updateUI();
+                } else {
+                    this.completeTour();
+                }
+            },
+            
+            prevStep: function() {
+                if (this.currentStep > 1) {
+                    this.currentStep--;
+                    this.updateUI();
+                }
+            },
+            
+            updateUI: function() {
+                // إخفاء جميع الخطوات
+                document.querySelectorAll('.step-content').forEach(step => {
+                    step.style.display = 'none';
+                });
+                
+                // إظهار الخطوة الحالية
+                document.getElementById(`step${this.currentStep}`).style.display = 'flex';
+                
+                // تحديث مؤشرات الخطوات
+                document.querySelectorAll('.step-indicator').forEach((indicator, index) => {
+                    if (index < this.currentStep) {
+                        indicator.classList.add('active');
+                    } else {
+                        indicator.classList.remove('active');
+                    }
+                });
+                
+                // تحديث أزرار التنقل
+                const prevBtn = document.getElementById('prevBtn');
+                const nextBtn = document.getElementById('nextBtn');
+                const startBtn = document.getElementById('startBtn');
+                
+                prevBtn.style.display = this.currentStep > 1 ? 'block' : 'none';
+                
+                if (this.currentStep === this.totalSteps) {
+                    nextBtn.style.display = 'none';
+                    startBtn.style.display = 'block';
+                } else {
+                    nextBtn.style.display = 'block';
+                    startBtn.style.display = 'none';
+                }
+            },
+            
+            completeTour: function() {
+                document.querySelector('.tour-content').style.display = 'none';
+                document.getElementById('completionScreen').style.display = 'block';
+                
+                // منح مكافأة الترحيب
+                this.grantWelcomeReward();
+            },
+            
+            grantWelcomeReward: function() {
+                // محاكاة منح المكافأة
+                setTimeout(() => {
+                    const rewardBadge = document.querySelector('.reward-badge');
+                    rewardBadge.style.animation = 'pulse 1s ease-in-out 3';
+                    
+                    setTimeout(() => {
+                        alert('اللورد: تم إضافة 25 نقطة إلى رصيدك! ابدأ مغامرتك الآن! 🎁');
+                    }, 1500);
+                }, 1000);
+            },
+            
+            setupEventListeners: function() {
+                document.getElementById('nextBtn').addEventListener('click', () => this.nextStep());
+                document.getElementById('prevBtn').addEventListener('click', () => this.prevStep());
+                document.getElementById('startBtn').addEventListener('click', () => this.startAdventure());
+                
+                // التنقل بمؤشرات الخطوات
+                document.querySelectorAll('.step-indicator').forEach((indicator, index) => {
+                    indicator.addEventListener('click', () => {
+                        this.currentStep = index + 1;
+                        this.updateUI();
+                    });
+                });
+            },
+            
+            startAdventure: function() {
+                // محاكاة بدء المغامرة
+                const lordMessages = [
+                    "رحلة الألف ميل تبدأ بخطوة! هيا بنا! 🚀",
+                    "المغامرة تنتظر! كن البطل الذي تريد! ⚔️",
+                    "العالم بين يديك! ابدأ رحلتك الآن! 🌟"
+                ];
+                
+                const randomMessage = lordMessages[Math.floor(Math.random() * lordMessages.length)];
+                
+                alert(`اللورد: ${randomMessage}`);
+                
+                // توجيه للصفحة الرئيسية
+                setTimeout(() => {
+                    window.location.href = 'index.html';
+                }, 2000);
+            }
+        };
+
+        // بدء الجولة عند تحميل الصفحة
+        document.addEventListener('DOMContentLoaded', function() {
+            welcomeTour.init();
+            
+            // تأثيرات إضافية
+            const lordAvatar = document.querySelector('.lord-avatar');
+            setInterval(() => {
+                lordAvatar.style.transform = 'rotate(5deg)';
+                setTimeout(() => {
+                    lordAvatar.style.transform = 'rotate(-5deg)';
+                }, 500);
+                setTimeout(() => {
+                    lordAvatar.style.transform = 'rotate(0deg)';
+                }, 1000);
+            }, 3000);
+        });
+    </script>
+</body>
+</html>

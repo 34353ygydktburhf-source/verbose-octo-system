@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الخدمات - عالم اللورد</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #8B5CF6;
+            --secondary-color: #6D28D9;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #F3F4F6;
+            color: #1F2937;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 2rem;
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .game-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .game-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .game-header {
+            padding: 1.5rem;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .game-icon {
+            font-size: 2rem;
+        }
+
+        .game-content {
+            padding: 1.5rem;
+        }
+
+        .pricing-options {
+            margin: 1rem 0;
+        }
+
+        .pricing-option {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.75rem;
+            border-bottom: 1px solid #E5E7EB;
+        }
+
+        .pricing-option:last-child {
+            border-bottom: none;
+        }
+
+        .price {
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: var(--primary-color);
+            color: white;
+            width: 100%;
+        }
+
+        .btn-primary:hover {
+            background: var(--secondary-color);
+            transform: translateY(-2px);
+        }
+
+        .lord-message {
+            background: #F9FAFB;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            border-right: 4px solid var(--primary-color);
+        }
+
+        .special-offers {
+            background: linear-gradient(135deg, #FF6B6B, #FF8E53);
+            color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .offer-badge {
+            background: #FFD93D;
+            color: #1F2937;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1><i class="fas fa-gamepad"></i> خدماتنا</h1>
+            <p>اختر من بين أفضل خدمات شحن الألعاب بأفضل الأسعار</p>
+        </div>
+
+        <div class="lord-message">
+            <p>اللورد: اختر مغامرتك القادمة! كل الخدمات بجودة عالية وأسعار منافسة! 🎮</p>
+        </div>
+
+        <div class="special-offers">
+            <div class="offer-badge">
+                <i class="fas fa-bolt"></i> عرض خاص!
+            </div>
+            <h2>خصم 15% على جميع الخدمات!</h2>
+            <p>العرض ساري حتى نهاية الأسبوع</p>
+            <p class="lord-message" style="background: rgba(255, 255, 255, 0.2); margin: 1rem 0; padding: 1rem; border-radius: 8px;">
+                اللورد: هذه الهدية مني لك! استفد من العرض قبل انتهائه! 🎁
+            </p>
+        </div>
+
+        <div class="games-grid">
+            <!-- Free Fire -->
+            <div class="game-card">
+                <div class="game-header">
+                    <div class="game-icon">
+                        <i class="fas fa-fire"></i>
+                    </div>
+                    <div>
+                        <h3>فري فاير</h3>
+                        <p>شحن ألماس</p>
+                    </div>
+                </div>
+                <div class="game-content">
+                    <div class="pricing-options">
+                        <div class="pricing-option">
+                            <span>100 ألماس</span>
+                            <span class="price">50 ج.م</span>
+                        </div>
+                        <div class="pricing-option">
+                            <span>310 ألماس</span>
+                            <span class="price">145 ج.م</span>
+                        </div>
+                        <div class="pricing-option">
+                            <span>520 ألماس</span>
+                            <span class="price">245 ج.م</span>
+                        </div>
+                        <div class="pricing-option">
+                            <span>1060 ألماس</span>
+                            <span class="price">440 ج.م</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary">
+                        <i class="fas fa-shopping-cart"></i> اطلب الآن
+                    </button>
+                </div>
+            </div>
+
+            <!-- PUBG Mobile -->
+            <div class="game-card">
+                <div class="game-header" style="background: linear-gradient(135deg, #4A90E2, #7B68EE);">
+                    <div class="game-icon">
+                        <i class="fas fa-crosshairs"></i>
+                    </div>
+                    <div>
+                        <h3>ببجي موبايل</h3>
+                        <p>شحن UC</p>
+                    </div>
+                </div>
+                <div class="game-content">
+                    <div class="pricing-options">
+                        <div class="pricing-option">
+                            <span>60 UC</span>
+                            <span class="price">55 ج.م</span>
+                        </div>
+                        <div class="pricing-option">
+                            <span>325 UC</span>
+                            <span class="price">240 ج.م</span>
+                        </div>
+                        <div class="pricing-option">
+                            <span>660 UC</span>
+                            <span class="price">465 ج.م</span>
+                        </div>
+                        <div class="pricing-option">
+                            <span>1800 UC</span>
+                            <span class="price">1190 ج.م</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary">
+                        <i class="fas fa-shopping-cart"></i> اطلب الآن
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Legends -->
+            <div class="game-card">
+                <div class="game-header" style="background: linear-gradient(135deg, #FF4081, #E040FB);">
+                    <div class="game-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <div>
+                        <h3>موبايل ليجند</h3>
+                        <p>شحن ماسات</p>
+                    </div>
+                </div>
+                <div class="game-content">
+                    <div class="pricing-options">
+                        <div class="pricing-option">
+                            <span>50 ماسة</span>
+                            <span class="price">55 ج.م</span>
+                        </div>
+                        <div class="pricing-option">
+                            <span>150 ماسة</span>
+                            <span class="price">145 ج.م</span>
+                        </div>
+                        <div class="pricing-option">
+                            <span>500 ماسة</span>
+                            <span class="price">445 ج.م</span>
+                        </div>
+                        <div class="pricing-option">
+                            <span>1000 ماسة</span>
+                            <span class="price">885 ج.م</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary">
+                        <i class="fas fa-shopping-cart"></i> اطلب الآن
+                    </button>
+                </div>
+            </div>
+
+            <!-- FIFA -->
+            <div class="game-card">
+                <div class="game-header" style="background: linear-gradient(135deg, #00C853, #64DD17);">
+                    <div class="game-icon">
+                        <i class="fas fa-futbol"></i>
+                    </div>
+                    <div>
+                        <h3>FIFA</h3>
+                        <p>كوبونات ونقاط</p>
+                    </div>
+                </div>
+                <div class="game-content">
+                    <div class="pricing-options">
+                        <div class="pricing-option">
+                            <span>100 نقطة</span>
+                            <span class="price">55 ج.م</span>
+                        </div>
+                        <div class="pricing-option">
+                            <span>500 نقطة</span>
+                            <span class="price">250 ج.م</span>
+                        </div>
+                        <div class="pricing-option">
+                            <span>1000 نقطة</span>
+                            <span class="price">450 ج.م</span>
+                        </div>
+                        <div class="pricing-option">
+                            <span>2000 نقطة</span>
+                            <span class="price">850 ج.م</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary">
+                        <i class="fas fa-shopping-cart"></i> اطلب الآن
+                    </button>
+                </div>
+            </div>
+
+            <!-- TikTok -->
+            <div class="game-card">
+                <div class="game-header" style="background: linear-gradient(135deg, #000000, #FF0050);">
+                    <div class="game-icon">
+                        <i class="fas fa-music"></i>
+                    </div>
+                    <div>
+                        <h3>TikTok</h3>
+                        <p>عملات تيك توك</p>
+                    </div>
+                </div>
+                <div class="game-content">
+                    <div class="pricing-options">
+                        <div class="pricing-option">
+                            <span>60 عملة</span>
+                            <span class="price">55 ج.م</span>
+                        </div>
+                        <div class="pricing-option">
+                            <span>350 عملة</span>
+                            <span class="price">240 ج.م</span>
+                        </div>
+                        <div class="pricing-option">
+                            <span>700 عملة</span>
+                            <span class="price">460 ج.م</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary">
+                        <i class="fas fa-shopping-cart"></i> اطلب الآن
+                    </button>
+                </div>
+            </div>
+
+            <!-- PES Mobile -->
+            <div class="game-card">
+                <div class="game-header" style="background: linear-gradient(135deg, #1E88E5, #0D47A1);">
+                    <div class="game-icon">
+                        <i class="fas fa-futbol"></i>
+                    </div>
+                    <div>
+                        <h3>PES Mobile</h3>
+                        <p>عملات PES</p>
+                    </div>
+                </div>
+                <div class="game-content">
+                    <div class="pricing-options">
+                        <div class="pricing-option">
+                            <span>260 عملة</span>
+                            <span class="price">65 ج.م</span>
+                        </div>
+                        <div class="pricing-option">
+                            <span>550 عملة</span>
+                            <span class="price">245 ج.م</span>
+                        </div>
+                        <div class="pricing-option">
+                            <span>1040 عملة</span>
+                            <span class="price">520 ج.م</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary">
+                        <i class="fas fa-shopping-cart"></i> اطلب الآن
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // نظام الخدمات
+        const servicesSystem = {
+            selectedService: null,
+            
+            selectService: function(game, package) {
+                this.selectedService = { game, package };
+                
+                // محاكاة عملية الطلب
+                const lordMessages = [
+                    "اختيار ممتاز! هذه الخدمة من أفضل ما لدينا! ⚡",
+                    "محترف الألعاب يختار الأفضل! 🎯",
+                    "هذه الخدمة ستأخذ مغامرتك لمستوى جديد! 🚀"
+                ];
+                
+                const randomMessage = lordMessages[Math.floor(Math.random() * lordMessages.length)];
+                alert(`اللورد: ${randomMessage}\n\nجارٍ توجيهك لصفحة الطلب...`);
+                
+                // توجيه لصفحة الطلب
+                setTimeout(() => {
+                    window.location.href = 'orders.html';
+                }, 2000);
+            }
+        };
+
+        // إضافة event listeners لأزرار الطلب
+        document.querySelectorAll('.btn-primary').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const gameCard = this.closest('.game-card');
+                const gameName = gameCard.querySelector('h3').textContent;
+                const firstPackage = gameCard.querySelector('.pricing-option span:first-child').textContent;
+                
+                servicesSystem.selectService(gameName, firstPackage);
+            });
+        });
+
+        // تأثيرات عند التمرير
+        document.addEventListener('DOMContentLoaded', function() {
+            const gameCards = document.querySelectorAll('.game-card');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            gameCards.forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                card.style.transition = 'all 0.6s ease';
+                observer.observe(card);
+            });
+        });
+    </script>
+</body>
+</html>

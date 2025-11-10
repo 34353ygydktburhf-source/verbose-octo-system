@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الإشعارات - عالم اللورد</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #8B5CF6;
+            --secondary-color: #6D28D9;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #F3F4F6;
+            color: #1F2937;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 2rem;
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .filters {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            background: white;
+            padding: 1rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .filter-btn {
+            padding: 0.5rem 1rem;
+            border: 2px solid #E5E7EB;
+            background: white;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn.active {
+            border-color: var(--primary-color);
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .notifications-list {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .notification {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            padding: 1.5rem;
+            border-bottom: 1px solid #E5E7EB;
+            transition: all 0.3s ease;
+        }
+
+        .notification:last-child {
+            border-bottom: none;
+        }
+
+        .notification:hover {
+            background: #F9FAFB;
+        }
+
+        .notification.unread {
+            background: #F0F9FF;
+            border-right: 4px solid var(--primary-color);
+        }
+
+        .notification-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .icon-level { background: #10B981; color: white; }
+        .icon-reward { background: #F59E0B; color: white; }
+        .icon-task { background: #3B82F6; color: white; }
+        .icon-offer { background: #EF4444; color: white; }
+        .icon-system { background: #6B7280; color: white; }
+
+        .notification-content {
+            flex: 1;
+        }
+
+        .notification-title {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .notification-message {
+            color: #6B7280;
+            margin-bottom: 0.5rem;
+        }
+
+        .notification-lord {
+            font-style: italic;
+            color: var(--primary-color);
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+        }
+
+        .notification-time {
+            font-size: 0.8rem;
+            color: #9CA3AF;
+        }
+
+        .notification-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .btn {
+            padding: 0.25rem 0.75rem;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.8rem;
+        }
+
+        .btn-primary {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 3rem;
+            color: #6B7280;
+        }
+
+        .lord-message {
+            background: #F9FAFB;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            border-right: 4px solid var(--primary-color);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1><i class="fas fa-bell"></i> إشعارات اللورد</h1>
+            <p>ابقَ على اطلاع بآخر المستجدات والإنجازات</p>
+        </div>
+
+        <div class="lord-message">
+            <p>اللورد: أهلاً بك في مركز الإشعارات! هنا تجد جميع تحديثات مغامرتك! 📢</p>
+        </div>
+
+        <div class="filters">
+            <button class="filter-btn active" data-filter="all">الكل</button>
+            <button class="filter-btn" data-filter="unread">غير المقروء</button>
+            <button class="filter-btn" data-filter="level">المستويات</button>
+            <button class="filter-btn" data-filter="reward">المكافآت</button>
+            <button class="filter-btn" data-filter="task">المهام</button>
+        </div>
+
+        <div class="notifications-list">
+            <!-- Level Up Notification -->
+            <div class="notification unread" data-type="level">
+                <div class="notification-icon icon-level">
+                    <i class="fas fa-trophy"></i>
+                </div>
+                <div class="notification-content">
+                    <div class="notification-title">تهانينا! مستوى جديد!</div>
+                    <div class="notification-message">لقد وصلت للمستوى 3! المقاتل</div>
+                    <div class="notification-lord">اللورد: إنجاز رائع! استمر في التقدم! 🚀</div>
+                    <div class="notification-time">منذ 2 دقيقة</div>
+                </div>
+                <div class="notification-actions">
+                    <button class="btn btn-primary">عرض</button>
+                </div>
+            </div>
+
+            <!-- Reward Notification -->
+            <div class="notification unread" data-type="reward">
+                <div class="notification-icon icon-reward">
+                    <i class="fas fa-gift"></i>
+                </div>
+                <div class="notification-content">
+                    <div class="notification-title">مكافأة جديدة!</div>
+                    <div class="notification-message">لقد ربحت 10 نقاط مكافأة!</div>
+                    <div class="notification-lord">اللورد: مبروك! استمتع بمكافأتك! 🎉</div>
+                    <div class="notification-time">منذ 1 ساعة</div>
+                </div>
+                <div class="notification-actions">
+                    <button class="btn btn-primary">المطالبة</button>
+                </div>
+            </div>
+
+            <!-- Task Notification -->
+            <div class="notification" data-type="task">
+                <div class="notification-icon icon-task">
+                    <i class="fas fa-tasks"></i>
+                </div>
+                <div class="notification-content">
+                    <div class="notification-title">مهمة مكتملة!</div>
+                    <div class="notification-message">أكملت مهمة "سجل دخول يومي"</div>
+                    <div class="notification-lord">اللورد: عمل ممتاز! استمر في التحدي! ⚡</div>
+                    <div class="notification-time">منذ 3 ساعات</div>
+                </div>
+                <div class="notification-actions">
+                    <button class="btn btn-primary">تفاصيل</button>
+                </div>
+            </div>
+
+            <!-- Offer Notification -->
+            <div class="notification" data-type="offer">
+                <div class="notification-icon icon-offer">
+                    <i class="fas fa-bolt"></i>
+                </div>
+                <div class="notification-content">
+                    <div class="notification-title">عرض حصري!</div>
+                    <div class="notification-message">خصم 10% على جميع مشتريات فري فاير اليوم!</div>
+                    <div class="notification-lord">اللورد: هذه الهدية مني لك! استفد منها الآن! 🎁</div>
+                    <div class="notification-time">منذ 5 ساعات</div>
+                </div>
+                <div class="notification-actions">
+                    <button class="btn btn-primary">استفد الآن</button>
+                </div>
+            </div>
+
+            <!-- System Notification -->
+            <div class="notification" data-type="system">
+                <div class="notification-icon icon-system">
+                    <i class="fas fa-cog"></i>
+                </div>
+                <div class="notification-content">
+                    <div class="notification-title">تحديث النظام</div>
+                    <div class="notification-message">تم إضافة ميزات جديدة لنظام المكافآت</div>
+                    <div class="notification-lord">اللورد: نظامنا يتطور من أجلك! اكتشف الميزات الجديدة! 💫</div>
+                    <div class="notification-time">منذ 1 يوم</div>
+                </div>
+                <div class="notification-actions">
+                    <button class="btn btn-primary">اكتشف</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // نظام الإشعارات
+        const notificationSystem = {
+            notifications: [],
+            
+            markAsRead: function(notificationElement) {
+                notificationElement.classList.remove('unread');
+                this.updateUnreadCount();
+            },
+            
+            filterNotifications: function(filter) {
+                const notifications = document.querySelectorAll('.notification');
+                
+                notifications.forEach(notification => {
+                    if (filter === 'all' || filter === 'unread') {
+                        notification.style.display = 'flex';
+                    } else {
+                        if (notification.dataset.type === filter) {
+                            notification.style.display = 'flex';
+                        } else {
+                            notification.style.display = 'none';
+                        }
+                    }
+                    
+                    if (filter === 'unread' && !notification.classList.contains('unread')) {
+                        notification.style.display = 'none';
+                    }
+                });
+            },
+            
+            updateUnreadCount: function() {
+                const unreadCount = document.querySelectorAll('.notification.unread').length;
+                const unreadFilter = document.querySelector('[data-filter="unread"]');
+                
+                if (unreadCount > 0) {
+                    unreadFilter.textContent = `غير المقروء (${unreadCount})`;
+                } else {
+                    unreadFilter.textContent = 'غير المقروء';
+                }
+            }
+        };
+
+        // إضافة event listeners
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                
+                notificationSystem.filterNotifications(this.dataset.filter);
+            });
+        });
+
+        document.querySelectorAll('.notification').forEach(notification => {
+            notification.addEventListener('click', function(e) {
+                if (!e.target.classList.contains('btn')) {
+                    notificationSystem.markAsRead(this);
+                }
+            });
+        });
+
+        document.querySelectorAll('.btn-primary').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                const notification = this.closest('.notification');
+                notificationSystem.markAsRead(notification);
+                
+                // محاكاة تنفيذ الإجراء
+                const title = notification.querySelector('.notification-title').textContent;
+                alert(`اللورد: جارٍ تنفيذ الإجراء: ${title} ⚡`);
+            });
+        });
+
+        // تحديث عدد الإشعارات غير المقروءة
+        notificationSystem.updateUnreadCount();
+    </script>
+</body>
+</html>

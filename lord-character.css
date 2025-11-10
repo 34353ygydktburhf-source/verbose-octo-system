@@ -1,0 +1,378 @@
+/* css/lord-character.css */
+/* شخصية اللورد - الأنيميشن والتنسيقات الخاصة */
+
+.lord-character {
+    position: relative;
+    z-index: 100;
+}
+
+.lord-avatar {
+    position: relative;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    box-shadow: 0 8px 25px rgba(139, 92, 246, 0.3);
+    transition: all 0.3s ease;
+}
+
+.lord-avatar::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: linear-gradient(135deg, var(--primary-color), var(--accent-color), var(--secondary-color));
+    border-radius: 50%;
+    z-index: -1;
+    animation: rotate 3s linear infinite;
+}
+
+.lord-avatar::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes rotate {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.05); }
+}
+
+.lord-avatar.speaking::after {
+    animation: speak 0.5s ease-in-out infinite;
+}
+
+@keyframes speak {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+/* رسائل اللورد */
+.lord-message-bubble {
+    position: relative;
+    background: white;
+    padding: 1rem 1.5rem;
+    border-radius: 20px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    border: 2px solid var(--primary-color);
+    max-width: 500px;
+    margin: 1rem 0;
+}
+
+.lord-message-bubble::before {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    right: 20px;
+    width: 20px;
+    height: 20px;
+    background: white;
+    border-right: 2px solid var(--primary-color);
+    border-bottom: 2px solid var(--primary-color);
+    transform: rotate(45deg);
+}
+
+.lord-message-bubble.welcome {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: white;
+    border: none;
+}
+
+.lord-message-bubble.welcome::before {
+    background: var(--primary-color);
+    border: none;
+}
+
+.lord-message-bubble.alert {
+    background: linear-gradient(135deg, #F59E0B, #D97706);
+    color: white;
+    border: none;
+}
+
+.lord-message-bubble.alert::before {
+    background: #F59E0B;
+    border: none;
+}
+
+.lord-message-bubble.success {
+    background: linear-gradient(135deg, #10B981, #059669);
+    color: white;
+    border: none;
+}
+
+.lord-message-bubble.success::before {
+    background: #10B981;
+    border: none;
+}
+
+/* ظهور اللورد */
+.lord-entrance {
+    animation: lordEntrance 0.8s ease-out;
+}
+
+@keyframes lordEntrance {
+    0% {
+        opacity: 0;
+        transform: translateY(50px) scale(0.8);
+    }
+    50% {
+        opacity: 0.7;
+        transform: translateY(-10px) scale(1.05);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.lord-exit {
+    animation: lordExit 0.5s ease-in;
+}
+
+@keyframes lordExit {
+    0% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-50px) scale(0.8);
+    }
+}
+
+/* تأثيرات النص */
+.lord-text {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+}
+
+.lord-text.animated {
+    background: linear-gradient(135deg, var(--primary-color), var(--accent-color), var(--secondary-color));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: textShine 3s ease-in-out infinite;
+}
+
+@keyframes textShine {
+    0%, 100% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+}
+
+/* أيقونات اللورد */
+.lord-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: white;
+    border-radius: 50%;
+    box-shadow: 0 4px 10px rgba(139, 92, 246, 0.3);
+    transition: all 0.3s ease;
+}
+
+.lord-icon.small {
+    width: 30px;
+    height: 30px;
+    font-size: 0.8rem;
+}
+
+.lord-icon.medium {
+    width: 50px;
+    height: 50px;
+    font-size: 1.2rem;
+}
+
+.lord-icon.large {
+    width: 80px;
+    height: 80px;
+    font-size: 2rem;
+}
+
+.lord-icon:hover {
+    transform: scale(1.1) rotate(5deg);
+    box-shadow: 0 6px 20px rgba(139, 92, 246, 0.4);
+}
+
+/* أزرار اللورد */
+.btn-lord {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: white;
+    border: none;
+    border-radius: var(--border-radius);
+    padding: 0.75rem 1.5rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-lord::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition: left 0.5s;
+}
+
+.btn-lord:hover::before {
+    left: 100%;
+}
+
+.btn-lord:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(139, 92, 246, 0.4);
+}
+
+.btn-lord:active {
+    transform: translateY(0);
+}
+
+/* تقدم اللورد */
+.lord-progress {
+    position: relative;
+    background: rgba(139, 92, 246, 0.1);
+    border-radius: 20px;
+    padding: 1rem;
+    margin: 1rem 0;
+    border: 2px solid var(--primary-color);
+}
+
+.lord-progress-bar {
+    height: 8px;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 4px;
+    overflow: hidden;
+    margin: 0.5rem 0;
+}
+
+.lord-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+    border-radius: 4px;
+    position: relative;
+    transition: width 1s ease-in-out;
+}
+
+.lord-progress-fill::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+    animation: lordShimmer 2s infinite;
+}
+
+@keyframes lordShimmer {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+}
+
+/* إطارات اللورد */
+.lord-frame {
+    border: 3px solid transparent;
+    border-radius: 15px;
+    background: linear-gradient(white, white) padding-box,
+                linear-gradient(135deg, var(--primary-color), var(--secondary-color)) border-box;
+    padding: 1.5rem;
+    position: relative;
+}
+
+.lord-frame.premium {
+    background: linear-gradient(white, white) padding-box,
+                linear-gradient(135deg, #FFD700, #FFA500) border-box;
+}
+
+.lord-frame.animated {
+    animation: frameGlow 2s ease-in-out infinite;
+}
+
+@keyframes frameGlow {
+    0%, 100% {
+        box-shadow: 0 0 10px rgba(139, 92, 246, 0.3);
+    }
+    50% {
+        box-shadow: 0 0 20px rgba(139, 92, 246, 0.6);
+    }
+}
+
+/* ظل اللورد */
+.lord-shadow {
+    filter: drop-shadow(0 5px 15px rgba(139, 92, 246, 0.3));
+}
+
+.lord-shadow-heavy {
+    filter: drop-shadow(0 10px 25px rgba(139, 92, 246, 0.5));
+}
+
+/* تأثيرات الاهتزاز */
+.lord-vibrate {
+    animation: vibrate 0.3s linear infinite;
+}
+
+@keyframes vibrate {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-2px); }
+    75% { transform: translateX(2px); }
+}
+
+/* تأثيرات الطفو */
+.lord-float {
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+/* الوسائط المتعددة للورد */
+.lord-media {
+    position: relative;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.lord-media::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(45deg, rgba(139, 92, 246, 0.1), rgba(167, 139, 250, 0.1));
+    z-index: 1;
+}
+
+.lord-media img,
+.lord-media video {
+    width: 100%;
+    height: auto;
+    display: block;
+}

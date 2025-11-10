@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مركز الموافقات - عالم اللورد</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #8B5CF6;
+            --secondary-color: #6D28D9;
+            --success-color: #10B981;
+            --warning-color: #F59E0B;
+            --danger-color: #EF4444;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #F3F4F6;
+            color: #1F2937;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .filters {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            background: white;
+            padding: 1rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .filter-btn {
+            padding: 0.5rem 1rem;
+            border: 2px solid #E5E7EB;
+            background: white;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn.active {
+            border-color: var(--primary-color);
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .approval-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .approval-card {
+            background: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            border-left: 4px solid var(--warning-color);
+        }
+
+        .approval-card.urgent {
+            border-left-color: var(--danger-color);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+        }
+
+        .approval-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+
+        .approval-type {
+            background: var(--warning-color);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+        }
+
+        .approval-meta {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            color: #6B7280;
+        }
+
+        .approval-content {
+            margin-bottom: 1.5rem;
+        }
+
+        .approval-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .btn {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            flex: 1;
+        }
+
+        .btn-approve {
+            background: var(--success-color);
+            color: white;
+        }
+
+        .btn-reject {
+            background: var(--danger-color);
+            color: white;
+        }
+
+        .btn-details {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .lord-message {
+            background: #F9FAFB;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            border-right: 4px solid var(--primary-color);
+        }
+
+        .stats-overview {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 3rem;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .empty-state i {
+            font-size: 4rem;
+            color: #9CA3AF;
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1><i class="fas fa-check-circle"></i> مركز الموافقات</h1>
+            <div class="user-info">
+                <span style="color: var(--primary-color); font-weight: 600;">
+                    <i class="fas fa-user-shield"></i> مالك النظام
+                </span>
+            </div>
+        </div>
+
+        <div class="lord-message">
+            <p>اللورد: القرارات الحكيمة تصنع الفرق! راجع الطلبات بعناية! 🛡️</p>
+        </div>
+
+        <!-- نظرة عامة على الإحصائيات -->
+        <div class="stats-overview">
+            <div class="stat-card">
+                <div class="stat-number">12</div>
+                <div>طلبات بانتظار المراجعة</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">8</div>
+                <div>مهام تحتاج موافقة</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">3</div>
+                <div>أكواد هدايا جديدة</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">1</div>
+                <div>طلبات ترقية مشرفين</div>
+            </div>
+        </div>
+
+        <div class="filters">
+            <button class="filter-btn active" data-filter="all">الكل</button>
+            <button class="filter-btn" data-filter="tasks">المهام</button>
+            <button class="filter-btn" data-filter="codes">أكواد الهدايا</button>
+            <button class="filter-btn" data-filter="admins">المشرفين</button>
+            <button class="filter-btn" data-filter="urgent">عاجل</button>
+        </div>
+
+        <div class="approval-grid">
+            <!-- طلب مهمة جديد -->
+            <div class="approval-card" data-type="tasks">
+                <div class="approval-header">
+                    <div>
+                        <h3>مهمة يومية جديدة</h3>
+                        <div class="approval-meta">
+                            <span><i class="fas fa-user"></i> محمد أحمد</span>
+                            <span><i class="fas fa-clock"></i> منذ 2 ساعة</span>
+                        </div>
+                    </div>
+                    <span class="approval-type">مهمة</span>
+                </div>
+                <div class="approval-content">
+                    <p><strong>الوصف:</strong> سجل دخول أسبوعي لتحصل على 15 نقطة إضافية</p>
+                    <p><strong>النقاط:</strong> 15 نقطة</p>
+                    <p><strong>رسالة اللورد:</strong> "اللورد: بداية أسبوع جديدة بتحدي جديد! 🌅"</p>
+                </div>
+                <div class="approval-actions">
+                    <button class="btn btn-approve" onclick="approveRequest(this, 'مهمة يومية جديدة')">
+                        <i class="fas fa-check"></i> موافقة
+                    </button>
+                    <button class="btn btn-reject" onclick="rejectRequest(this, 'مهمة يومية جديدة')">
+                        <i class="fas fa-times"></i> رفض
+                    </button>
+                    <button class="btn btn-details" onclick="showDetails('مهمة يومية جديدة')">
+                        <i class="fas fa-info"></i> تفاصيل
+                    </button>
+                </div>
+            </div>
+
+            <!-- كود هدية جديد -->
+            <div class="approval-card urgent" data-type="codes">
+                <div class="approval-header">
+                    <div>
+                        <h3>كود هدية - RAMADAN2024</h3>
+                        <div class="approval-meta">
+                            <span><i class="fas fa-user"></i> سارة محمد</span>
+                            <span><i class="fas fa-clock"></i> منذ 4 ساعات</span>
+                        </div>
+                    </div>
+                    <span class="approval-type" style="background: var(--danger-color);">كود هدية</span>
+                </div>
+                <div class="approval-content">
+                    <p><strong>القيمة:</strong> 50 نقطة</p>
+                    <p><strong>الاستخدامات:</strong> 100 مستخدم</p>
+                    <p><strong>صلاحية:</strong> 7 أيام</p>
+                    <p><strong>رسالة اللورد:</strong> "اللورد: هدية رمضان من عالم اللورد! 🌙"</p>
+                </div>
+                <div class="approval-actions">
+                    <button class="btn btn-approve" onclick="approveRequest(this, 'كود RAMADAN2024')">
+                        <i class="fas fa-check"></i> موافقة
+                    </button>
+                    <button class="btn btn-reject" onclick="rejectRequest(this, 'كود RAMADAN2024')">
+                        <i class="fas fa-times"></i> رفض
+                    </button>
+                    <button class="btn btn-details" onclick="showDetails('كود RAMADAN2024')">
+                        <i class="fas fa-info"></i> تفاصيل
+                    </button>
+                </div>
+            </div>
+
+            <!-- طلب ترقية مشرف -->
+            <div class="approval-card" data-type="admins">
+                <div class="approval-header">
+                    <div>
+                        <h3>ترقية صلاحيات مشرف</h3>
+                        <div class="approval-meta">
+                            <span><i class="fas fa-user"></i> علي حسن</span>
+                            <span><i class="fas fa-clock"></i> منذ 6 ساعات</span>
+                        </div>
+                    </div>
+                    <span class="approval-type">مشرف</span>
+                </div>
+                <div class="approval-content">
+                    <p><strong>المشرف:</strong> أحمد محمود</p>
+                    <p><strong>الصلاحيات المطلوبة:</strong> إنشاء أكواد هدايا، إدارة المهام</p>
+                    <p><strong>المبرر:</strong> زيادة كفاءة فريق العمل</p>
+                </div>
+                <div class="approval-actions">
+                    <button class="btn btn-approve" onclick="approveRequest(this, 'ترقية مشرف')">
+                        <i class="fas fa-check"></i> موافقة
+                    </button>
+                    <button class="btn btn-reject" onclick="rejectRequest(this, 'ترقية مشرف')">
+                        <i class="fas fa-times"></i> رفض
+                    </button>
+                    <button class="btn btn-details" onclick="showDetails('ترقية مشرف')">
+                        <i class="fas fa-info"></i> تفاصيل
+                    </button>
+                </div>
+            </div>
+
+            <!-- تعديل سعر -->
+            <div class="approval-card" data-type="tasks">
+                <div class="approval-header">
+                    <div>
+                        <h3>تعديل أسعار ببجي موبايل</h3>
+                        <div class="approval-meta">
+                            <span><i class="fas fa-user"></i> محمد أحمد</span>
+                            <span><i class="fas fa-clock"></i> منذ 8 ساعات</span>
+                        </div>
+                    </div>
+                    <span class="approval-type">تعديل</span>
+                </div>
+                <div class="approval-content">
+                    <p><strong>التغييرات:</strong></p>
+                    <ul style="margin-right: 1rem;">
+                        <li>325 UC: 240 → 230 ج.م</li>
+                        <li>660 UC: 465 → 450 ج.م</li>
+                        <li>1800 UC: 1190 → 1150 ج.م</li>
+                    </ul>
+                </div>
+                <div class="approval-actions">
+                    <button class="btn btn-approve" onclick="approveRequest(this, 'تعديل الأسعار')">
+                        <i class="fas fa-check"></i> موافقة
+                    </button>
+                    <button class="btn btn-reject" onclick="rejectRequest(this, 'تعديل الأسعار')">
+                        <i class="fas fa-times"></i> رفض
+                    </button>
+                    <button class="btn btn-details" onclick="showDetails('تعديل الأسعار')">
+                        <i class="fas fa-info"></i> تفاصيل
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- حالة فارغة -->
+        <div class="empty-state" id="emptyState" style="display: none;">
+            <i class="fas fa-check-double"></i>
+            <h3>لا توجد طلبات بانتظار الموافقة</h3>
+            <p>جميع الطلبات تمت مراجعتها بنجاح!</p>
+        </div>
+    </div>
+
+    <script>
+        // نظام مركز الموافقات
+        const approvalSystem = {
+            pendingRequests: [],
+            approvedRequests: [],
+            rejectedRequests: [],
+
+            approveRequest: function(requestElement, requestTitle) {
+                this.moveRequest(requestElement, 'approved');
+                this.showLordMessage(`تمت الموافقة على: ${requestTitle}`, 'success');
+                this.updateStats();
+            },
+
+            rejectRequest: function(requestElement, requestTitle) {
+                this.moveRequest(requestElement, 'rejected');
+                this.showLordMessage(`تم رفض: ${requestTitle}`, 'error');
+                this.updateStats();
+            },
+
+            moveRequest: function(requestElement, status) {
+                const requestCard = requestElement.closest('.approval-card');
+                requestCard.style.opacity = '0';
+                requestCard.style.transform = 'translateX(100px)';
+                
+                setTimeout(() => {
+                    requestCard.remove();
+                    this.checkEmptyState();
+                }, 300);
+            },
+
+            showLordMessage: function(message, type) {
+                const lordMessage = document.querySelector('.lord-message p');
+                const originalMessage = lordMessage.textContent;
+                
+                const messages = {
+                    success: [
+                        "قرار حكيم! الموافقة تعزز نظامنا! 💫",
+                        "إدارة رائعة! هذا القرار يصب في مصلحة الجميع! 🛡️",
+                        "موافقة مبررة! استمر في الحكمة! 👑"
+                    ],
+                    error: [
+                        "رفض مبرر! الحفاظ على الجودة أولوية! ⚠️",
+                        "قرار صائب! الرفض أحياناً ضروري للحماية! 🛡️",
+                        "حكمة في الرفض! النظام يحتاج للتدقيق! 🔍"
+                    ]
+                };
+
+                const randomMessage = messages[type][Math.floor(Math.random() * messages[type].length)];
+                lordMessage.textContent = `اللورد: ${randomMessage}`;
+                
+                setTimeout(() => {
+                    lordMessage.textContent = originalMessage;
+                }, 5000);
+            },
+
+            checkEmptyState: function() {
+                const approvalGrid = document.querySelector('.approval-grid');
+                const emptyState = document.getElementById('emptyState');
+                
+                if (approvalGrid.children.length === 0) {
+                    emptyState.style.display = 'block';
+                }
+            },
+
+            updateStats: function() {
+                const remainingRequests = document.querySelectorAll('.approval-card').length;
+                const statNumbers = document.querySelectorAll('.stat-number');
+                
+                if (statNumbers[0]) {
+                    statNumbers[0].textContent = remainingRequests;
+                }
+            },
+
+            filterRequests: function(filter) {
+                const requests = document.querySelectorAll('.approval-card');
+                let visibleCount = 0;
+
+                requests.forEach(request => {
+                    if (filter === 'all' || request.dataset.type === filter) {
+                        request.style.display = 'block';
+                        visibleCount++;
+                    } else {
+                        request.style.display = 'none';
+                    }
+                });
+
+                // إظهار/إخفاء الحالة الفارغة
+                const emptyState = document.getElementById('emptyState');
+                if (visibleCount === 0 && requests.length > 0) {
+                    emptyState.style.display = 'block';
+                    emptyState.innerHTML = `
+                        <i class="fas fa-filter"></i>
+                        <h3>لا توجد طلبات تطابق الفلتر</h3>
+                        <p>جرب فلتراً مختلفاً لعرض المزيد من الطلبات</p>
+                    `;
+                } else {
+                    emptyState.style.display = 'none';
+                }
+            }
+        };
+
+        // إضافة event listeners للفلاتر
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                
+                approvalSystem.filterRequests(this.dataset.filter);
+            });
+        });
+
+        // وظائف العمليات
+        function approveRequest(button, title) {
+            approvalSystem.approveRequest(button, title);
+        }
+
+        function rejectRequest(button, title) {
+            if (confirm(`هل أنت متأكد من رفض "${title}"؟`)) {
+                approvalSystem.rejectRequest(button, title);
+            }
+        }
+
+        function showDetails(title) {
+            alert(`اللورد: جاري تحميل التفاصيل الكاملة لـ "${title}"... 📋\n\nهذه النافذة ستظهر التفاصيل الكاملة والتحليلات في النسخة النهائية.`);
+        }
+
+        // تحديث الإحصائيات عند التحميل
+        document.addEventListener('DOMContentLoaded', function() {
+            approvalSystem.updateStats();
+            
+            // محاكاة وصول طلبات جديدة
+            setTimeout(() => {
+                const lordMessage = document.querySelector('.lord-message p');
+                lordMessage.textContent = "اللورد: انتبه! وصل طلب عاجل جديد يحتاج مراجعتك! 🔔";
+                
+                // إضافة فئة عاجل لجميع الطلبات القديمة
+                document.querySelectorAll('.approval-card').forEach(card => {
+                    if (!card.classList.contains('urgent')) {
+                        card.classList.add('urgent');
+                    }
+                });
+            }, 10000);
+        });
+    </script>
+</body>
+</html>

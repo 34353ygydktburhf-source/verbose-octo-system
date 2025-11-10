@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم - عالم اللورد</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #8B5CF6;
+            --secondary-color: #6D28D9;
+            --admin-color: #059669;
+            --superadmin-color: #DC2626;
+            --dark-color: #1F2937;
+            --light-color: #F9FAFB;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #F3F4F6;
+            color: var(--dark-color);
+        }
+
+        .admin-container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 250px;
+            background: linear-gradient(180deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 1.5rem 0;
+        }
+
+        .admin-profile {
+            text-align: center;
+            padding: 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 1rem;
+        }
+
+        .admin-avatar {
+            width: 80px;
+            height: 80px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-size: 2rem;
+        }
+
+        .admin-role {
+            background: var(--admin-color);
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            display: inline-block;
+            margin-top: 0.5rem;
+        }
+
+        .superadmin .admin-role {
+            background: var(--superadmin-color);
+        }
+
+        .nav-links {
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-bottom: 0.5rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            padding: 0.75rem 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            background: rgba(255, 255, 255, 0.1);
+            border-right: 4px solid white;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            padding: 1.5rem;
+        }
+
+        .header {
+            display: flex;
+            justify-content: between;
+            align-items: center;
+            margin-bottom: 2rem;
+            background: white;
+            padding: 1rem 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .header h1 {
+            color: var(--primary-color);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .stat-card h3 {
+            color: var(--dark-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .pending-actions {
+            background: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+        }
+
+        .action-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            border-bottom: 1px solid #E5E7EB;
+        }
+
+        .action-item:last-child {
+            border-bottom: none;
+        }
+
+        .btn {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-approve {
+            background: var(--admin-color);
+            color: white;
+        }
+
+        .btn-reject {
+            background: #EF4444;
+            color: white;
+        }
+
+        .lord-message {
+            background: #F9FAFB;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            border-right: 4px solid var(--primary-color);
+        }
+
+        .lord-signature {
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-top: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="admin-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="admin-profile">
+                <div class="admin-avatar">
+                    <i class="fas fa-crown"></i>
+                </div>
+                <h3>أحمد المحمدي</h3>
+                <div class="admin-role">مشرف نظام</div>
+            </div>
+
+            <ul class="nav-links">
+                <li><a href="#" class="active"><i class="fas fa-tachometer-alt"></i> لوحة التحكم</a></li>
+                <li><a href="admin-management.html"><i class="fas fa-users-cog"></i> إدارة المشرفين</a></li>
+                <li><a href="tasks-rewards.html"><i class="fas fa-tasks"></i> المهام والمكافآت</a></li>
+                <li><a href="approval-center.html"><i class="fas fa-check-circle"></i> مركز الموافقات</a></li>
+                <li><a href="fraud-detection.html"><i class="fas fa-shield-alt"></i> كشف الغش</a></li>
+                <li><a href="#"><i class="fas fa-gamepad"></i> إدارة الألعاب</a></li>
+                <li><a href="#"><i class="fas fa-chart-bar"></i> التقارير</a></li>
+                <li><a href="index.html"><i class="fas fa-home"></i> العودة للرئيسية</a></li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="header">
+                <h1><i class="fas fa-tachometer-alt"></i> لوحة تحكم المشرفين</h1>
+                <div class="user-actions">
+                    <button class="btn" style="background: var(--primary-color); color: white;">
+                        <i class="fas fa-bell"></i> الإشعارات
+                    </button>
+                </div>
+            </div>
+
+            <div class="lord-message">
+                <p>اللورد: مرحباً أيها المشرف! النظام يعمل بكفاءة وهناك 5 طلبات بانتظار موافقتك! 🛡️</p>
+                <p class="lord-signature">- اللورد</p>
+            </div>
+
+            <!-- Statistics -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>إجمالي المستخدمين</h3>
+                    <div class="stat-number">1,247</div>
+                    <p>+12 هذا الأسبوع</p>
+                </div>
+                <div class="stat-card">
+                    <h3>المهام المكتملة</h3>
+                    <div class="stat-number">856</div>
+                    <p>78% معدل الإكمال</p>
+                </div>
+                <div class="stat-card">
+                    <h3>طلبات الموافقة</h3>
+                    <div class="stat-number">5</div>
+                    <p>بانتظار المراجعة</p>
+                </div>
+                <div class="stat-card">
+                    <h3>الإيرادات اليوم</h3>
+                    <div class="stat-number">2,450 ج.م</div>
+                    <p>+15% عن الأمس</p>
+                </div>
+            </div>
+
+            <!-- Pending Actions -->
+            <div class="pending-actions">
+                <h2 style="margin-bottom: 1rem; color: var(--primary-color);">
+                    <i class="fas fa-clock"></i> طلبات بانتظار الموافقة
+                </h2>
+                
+                <div class="action-item">
+                    <div>
+                        <h4>مهمة جديدة - سجل دخول أسبوعي</h4>
+                        <p>مشرف: محمد أحمد - منذ 2 ساعة</p>
+                    </div>
+                    <div>
+                        <button class="btn btn-approve">موافقة</button>
+                        <button class="btn btn-reject">رفض</button>
+                    </div>
+                </div>
+
+                <div class="action-item">
+                    <div>
+                        <h4>كود هدية - RAMADAN2024</h4>
+                        <p>مشرف: سارة محمد - منذ 4 ساعات</p>
+                    </div>
+                    <div>
+                        <button class="btn btn-approve">موافقة</button>
+                        <button class="btn btn-reject">رفض</button>
+                    </div>
+                </div>
+
+                <div class="action-item">
+                    <div>
+                        <h4>تعديل سعر ببجي موبايل</h4>
+                        <p>مشرف: علي حسن - منذ 6 ساعات</p>
+                    </div>
+                    <div>
+                        <button class="btn btn-approve">موافقة</button>
+                        <button class="btn btn-reject">رفض</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Activity -->
+            <div class="pending-actions">
+                <h2 style="margin-bottom: 1rem; color: var(--primary-color);">
+                    <i class="fas fa-history"></i> النشاط الحديث
+                </h2>
+                
+                <div class="action-item">
+                    <div>
+                        <h4>تمت موافقة المالك على كود SUMMER50</h4>
+                        <p>منذ 30 دقيقة</p>
+                    </div>
+                </div>
+
+                <div class="action-item">
+                    <div>
+                        <h4>مستخدم جديد: أحمد سعيد</h4>
+                        <p>منذ 1 ساعة</p>
+                    </div>
+                </div>
+
+                <div class="action-item">
+                    <div>
+                        <h4>اكتملت مهمة 150 مرة</h4>
+                        <p>منذ 2 ساعة</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // نظام إدارة المشرفين
+        const adminSystem = {
+            permissions: {
+                create_tasks: true,
+                approve_users: true,
+                manage_games: true,
+                view_reports: true,
+                create_codes: false, // يحتاج موافقة
+                manage_admins: false
+            },
+            
+            activityLog: [],
+            
+            logActivity: function(action, adminName) {
+                this.activityLog.push({
+                    action,
+                    admin: adminName,
+                    timestamp: new Date().toLocaleString('ar-EG')
+                });
+            },
+            
+            approveRequest: function(requestId) {
+                this.logActivity(`موافقة على طلب ${requestId}`, 'أحمد المحمدي');
+                alert('اللورد: تمت الموافقة بنجاح! ✅');
+            },
+            
+            rejectRequest: function(requestId) {
+                this.logActivity(`رفض طلب ${requestId}`, 'أحمد المحمدي');
+                alert('اللورد: تم الرفض! سيتم إعلام المستخدم! ⚠️');
+            }
+        };
+
+        // إضافة event listeners للأزرار
+        document.querySelectorAll('.btn-approve').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const requestTitle = this.closest('.action-item').querySelector('h4').textContent;
+                adminSystem.approveRequest(requestTitle);
+                this.closest('.action-item').remove();
+            });
+        });
+
+        document.querySelectorAll('.btn-reject').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const requestTitle = this.closest('.action-item').querySelector('h4').textContent;
+                adminSystem.rejectRequest(requestTitle);
+                this.closest('.action-item').remove();
+            });
+        });
+
+        // تحديث الإحصائيات في الوقت الحقيقي
+        function updateStats() {
+            // محاكاة تحديث الإحصائيات
+            const stats = document.querySelectorAll('.stat-number');
+            stats[0].textContent = (1247 + Math.floor(Math.random() * 10)).toLocaleString();
+            stats[2].textContent = Math.max(0, 5 - document.querySelectorAll('.action-item').length);
+        }
+
+        setInterval(updateStats, 30000); // تحديث كل 30 ثانية
+    </script>
+</body>
+</html>

@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الملف الشخصي - عالم اللورد</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #8B5CF6;
+            --secondary-color: #6D28D9;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #F3F4F6;
+            color: #1F2937;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .profile-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .profile-avatar {
+            width: 100px;
+            height: 100px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-size: 2.5rem;
+        }
+
+        .user-level {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            background: white;
+            padding: 1rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .tab {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            background: none;
+            cursor: pointer;
+            border-radius: 6px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .tab.active {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .orders-list, .rewards-list {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+        }
+
+        .order-item, .reward-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem;
+            border-bottom: 1px solid #E5E7EB;
+        }
+
+        .order-item:last-child, .reward-item:last-child {
+            border-bottom: none;
+        }
+
+        .order-status {
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .status-completed { background: #D1FAE5; color: #065F46; }
+        .status-pending { background: #FEF3C7; color: #92400E; }
+        .status-processing { background: #DBEAFE; color: #1E40AF; }
+
+        .btn {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .lord-message {
+            background: #F9FAFB;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            border-right: 4px solid var(--primary-color);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- رأس الملف الشخصي -->
+        <div class="profile-header">
+            <div class="profile-avatar">
+                <i class="fas fa-user"></i>
+            </div>
+            <h1>أحمد محمد</h1>
+            <div class="user-level">المستوى 3 - المقاتل</div>
+            <p>عضو منذ فبراير 2024</p>
+        </div>
+
+        <div class="lord-message">
+            <p>اللورد: أهلاً بعودة البطل! ملفك الشخصي يعكس إنجازاتك الرائعة! 🏆</p>
+        </div>
+
+        <!-- إحصائيات سريعة -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number">1,247</div>
+                <div>النقاط الإجمالية</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">15</div>
+                <div>الطلبات المكتملة</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">8</div>
+                <div>الإنجازات</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">65%</div>
+                <div>تقدم المستوى</div>
+            </div>
+        </div>
+
+        <!-- التبويبات -->
+        <div class="tabs">
+            <button class="tab active" data-tab="orders">طلباتي</button>
+            <button class="tab" data-tab="rewards">مكافآتي</button>
+            <button class="tab" data-tab="achievements">إنجازاتي</button>
+            <button class="tab" data-tab="settings">الإعدادات</button>
+        </div>
+
+        <!-- محتوى التبويبات -->
+        <div class="tab-content active" id="orders">
+            <div class="orders-list">
+                <div class="order-item">
+                    <div>
+                        <h3>فري فاير - 520 ألماس</h3>
+                        <p>طلب #ORD-7842 - 15 مارس 2024</p>
+                    </div>
+                    <div>
+                        <span class="order-status status-completed">مكتمل</span>
+                    </div>
+                </div>
+
+                <div class="order-item">
+                    <div>
+                        <h3>ببجي موبايل - 325 UC</h3>
+                        <p>طلب #ORD-7819 - 14 مارس 2024</p>
+                    </div>
+                    <div>
+                        <span class="order-status status-completed">مكتمل</span>
+                    </div>
+                </div>
+
+                <div class="order-item">
+                    <div>
+                        <h3>موبايل ليجند - 150 ماسة</h3>
+                        <p>طلب #ORD-7801 - 13 مارس 2024</p>
+                    </div>
+                    <div>
+                        <span class="order-status status-processing">قيد التنفيذ</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="tab-content" id="rewards">
+            <div class="rewards-list">
+                <div class="reward-item">
+                    <div>
+                        <h3>10 نقاط مكافأة</h3>
+                        <p>مكافأة إكمال مهمة "سجل دخول يومي"</p>
+                    </div>
+                    <div>
+                        <button class="btn btn-primary">المطالبة</button>
+                    </div>
+                </div>
+
+                <div class="reward-item">
+                    <div>
+                        <h3>خصم 5%</h3>
+                        <p>مكافأة الوصول للمستوى 3</p>
+                    </div>
+                    <div>
+                        <button class="btn btn-primary">استخدام</button>
+                    </div>
+                </div>
+
+                <div class="reward-item">
+                    <div>
+                        <h3>كود هدية حصري</h3>
+                        <p>مكافأة إكمال 10 طلبات</p>
+                    </div>
+                    <div>
+                        <button class="btn btn-primary">كشف الكود</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="tab-content" id="achievements">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div style="font-size: 3rem; color: var(--primary-color); margin-bottom: 1rem;">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <h3>أول طلب</h3>
+                    <p>أكمل أول طلب لك</p>
+                    <div style="color: #10B981; margin-top: 0.5rem;">
+                        <i class="fas fa-check-circle"></i> مكتمل
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div style="font-size: 3rem; color: var(--primary-color); margin-bottom: 1rem;">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>مشارك نشط</h3>
+                    <p>شارك الموقع 5 مرات</p>
+                    <div style="color: #10B981; margin-top: 0.5rem;">
+                        <i class="fas fa-check-circle"></i> مكتمل
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div style="font-size: 3rem; color: var(--primary-color); margin-bottom: 1rem;">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <h3>محترف المهام</h3>
+                    <p>أكمل 50 مهمة</p>
+                    <div style="color: #F59E0B; margin-top: 0.5rem;">
+                        <i class="fas fa-clock"></i> 42/50
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div style="font-size: 3rem; color: #9CA3AF; margin-bottom: 1rem;">
+                        <i class="fas fa-crown"></i>
+                    </div>
+                    <h3>الأسطورة</h3>
+                    <p>الوصول للمستوى 5</p>
+                    <div style="color: #9CA3AF; margin-top: 0.5rem;">
+                        <i class="fas fa-lock"></i> مقفل
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="tab-content" id="settings">
+            <div class="orders-list">
+                <div class="order-item">
+                    <div>
+                        <h3>الإشعارات</h3>
+                        <p>إدارة إشعارات النظام واللورد</p>
+                    </div>
+                    <div>
+                        <label class="switch">
+                            <input type="checkbox" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="order-item">
+                    <div>
+                        <h3>الخصوصية</h3>
+                        <p>إعدادات الخصوصية والأمان</p>
+                    </div>
+                    <div>
+                        <button class="btn btn-primary">تعديل</button>
+                    </div>
+                </div>
+
+                <div class="order-item">
+                    <div>
+                        <h3>اللغة</h3>
+                        <p>تغيير لغة الواجهة</p>
+                    </div>
+                    <div>
+                        <select class="form-control" style="width: 150px;">
+                            <option>العربية</option>
+                            <option>English</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // نظام الملف الشخصي
+        const profileSystem = {
+            userData: {
+                name: "أحمد محمد",
+                level: 3,
+                points: 1247,
+                joinDate: "فبراير 2024"
+            },
+            
+            updateProfile: function() {
+                // تحديث بيانات الملف الشخصي
+                document.querySelector('.user-level').textContent = `المستوى ${this.userData.level} - المقاتل`;
+                document.querySelector('.profile-header p').textContent = `عضو منذ ${this.userData.joinDate}`;
+            },
+            
+            claimReward: function(rewardId) {
+                alert(`اللورد: تم المطالبة بالمكافأة بنجاح! استمتع بها! 🎁`);
+                // إزالة العنصر من القائمة
+                const rewardItem = document.querySelector(`[data-reward="${rewardId}"]`);
+                if (rewardItem) {
+                    rewardItem.remove();
+                }
+            }
+        };
+
+        // إدارة التبويبات
+        document.querySelectorAll('.tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                
+                this.classList.add('active');
+                document.getElementById(this.dataset.tab).classList.add('active');
+            });
+        });
+
+        // إدارة المكافآت
+        document.querySelectorAll('.btn-primary').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const rewardItem = this.closest('.reward-item');
+                const rewardName = rewardItem.querySelector('h3').textContent;
+                
+                if (confirm(`اللورد: هل تريد المطالبة بـ ${rewardName}؟ 🎁`)) {
+                    profileSystem.claimReward(rewardName);
+                }
+            });
+        });
+
+        // تحديث الملف الشخصي عند التحميل
+        document.addEventListener('DOMContentLoaded', function() {
+            profileSystem.updateProfile();
+            
+            // محاكاة تحديث النقاط
+            setInterval(() => {
+                const pointsElement = document.querySelector('.stat-number:first-child');
+                const currentPoints = parseInt(pointsElement.textContent.replace(',', ''));
+                pointsElement.textContent = (currentPoints + 1).toLocaleString();
+            }, 10000); // كل 10 ثواني
+        });
+
+        // تأثيرات التبديل
+        const style = document.createElement('style');
+        style.textContent = `
+            .switch {
+                position: relative;
+                display: inline-block;
+                width: 60px;
+                height: 34px;
+            }
+            
+            .switch input {
+                opacity: 0;
+                width: 0;
+                height: 0;
+            }
+            
+            .slider {
+                position: absolute;
+                cursor: pointer;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background-color: #ccc;
+                transition: .4s;
+                border-radius: 34px;
+            }
+            
+            .slider:before {
+                position: absolute;
+                content: "";
+                height: 26px;
+                width: 26px;
+                left: 4px;
+                bottom: 4px;
+                background-color: white;
+                transition: .4s;
+                border-radius: 50%;
+            }
+            
+            input:checked + .slider {
+                background-color: var(--primary-color);
+            }
+            
+            input:checked + .slider:before {
+                transform: translateX(26px);
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>

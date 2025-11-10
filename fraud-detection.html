@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>كشف الغش - عالم اللورد</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #8B5CF6;
+            --secondary-color: #6D28D9;
+            --success-color: #10B981;
+            --warning-color: #F59E0B;
+            --danger-color: #EF4444;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #F3F4F6;
+            color: #1F2937;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .dashboard {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .alerts-section {
+            background: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .stats-section {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-danger { color: var(--danger-color); }
+        .stat-warning { color: var(--warning-color); }
+        .stat-success { color: var(--success-color); }
+
+        .alert-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            border-bottom: 1px solid #E5E7EB;
+            transition: all 0.3s ease;
+        }
+
+        .alert-item:last-child {
+            border-bottom: none;
+        }
+
+        .alert-item:hover {
+            background: #F9FAFB;
+        }
+
+        .alert-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .icon-high { background: var(--danger-color); color: white; }
+        .icon-medium { background: var(--warning-color); color: white; }
+        .icon-low { background: var(--success-color); color: white; }
+
+        .alert-content {
+            flex: 1;
+        }
+
+        .alert-title {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .alert-meta {
+            display: flex;
+            gap: 1rem;
+            font-size: 0.8rem;
+            color: #6B7280;
+        }
+
+        .alert-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .btn {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-block {
+            background: var(--danger-color);
+            color: white;
+        }
+
+        .btn-review {
+            background: var(--warning-color);
+            color: white;
+        }
+
+        .btn-ignore {
+            background: #6B7280;
+            color: white;
+        }
+
+        .suspicious-users {
+            background: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+        }
+
+        .user-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        .user-table th,
+        .user-table td {
+            padding: 1rem;
+            text-align: right;
+            border-bottom: 1px solid #E5E7EB;
+        }
+
+        .user-table th {
+            background: #F9FAFB;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .risk-badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .risk-high { background: #FEE2E2; color: var(--danger-color); }
+        .risk-medium { background: #FEF3C7; color: var(--warning-color); }
+        .risk-low { background: #D1FAE5; color: var(--success-color); }
+
+        .lord-message {
+            background: #F9FAFB;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            border-right: 4px solid var(--primary-color);
+        }
+
+        .security-overview {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: #E5E7EB;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-top: 0.5rem;
+        }
+
+        .progress-fill {
+            height: 100%;
+            border-radius: 4px;
+        }
+
+        .progress-high { background: var(--danger-color); width: 85%; }
+        .progress-medium { background: var(--warning-color); width: 60%; }
+        .progress-low { background: var(--success-color); width: 25%; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1><i class="fas fa-shield-alt"></i> نظام كشف الغش المتقدم</h1>
+            <div class="header-actions">
+                <button class="btn" style="background: var(--primary-color); color: white;">
+                    <i class="fas fa-sync-alt"></i> تحديث الآن
+                </button>
+            </div>
+        </div>
+
+        <div class="lord-message">
+            <p>اللورد: الحماية أولوية! النظام يراقب ويحمي الجميع! 🛡️</p>
+        </div>
+
+        <!-- نظرة عامة على الأمان -->
+        <div class="security-overview">
+            <div class="stat-card">
+                <h3>مستوى الأمان العام</h3>
+                <div class="stat-number stat-success">94%</div>
+                <div class="progress-bar">
+                    <div class="progress-fill progress-low" style="background: var(--success-color); width: 94%;"></div>
+                </div>
+                <p>مستوى حماية مرتفع</p>
+            </div>
+            <div class="stat-card">
+                <h3>التهديدات النشطة</h3>
+                <div class="stat-number stat-danger">8</div>
+                <div class="progress-bar">
+                    <div class="progress-fill progress-high"></div>
+                </div>
+                <p>تحتاج تدخل فوري</p>
+            </div>
+            <div class="stat-card">
+                <h3>المستخدمون المشبوهون</h3>
+                <div class="stat-number stat-warning">23</div>
+                <div class="progress-bar">
+                    <div class="progress-fill progress-medium"></div>
+                </div>
+                <p>تحتاج مراجعة</p>
+            </div>
+            <div class="stat-card">
+                <h3>الحظر التلقائي</h3>
+                <div class="stat-number">47</div>
+                <p>عملية هذا الشهر</p>
+            </div>
+        </div>
+
+        <div class="dashboard">
+            <!-- التنبيهات -->
+            <div class="alerts-section">
+                <h2 style="margin-bottom: 1.5rem; color: var(--primary-color);">
+                    <i class="fas fa-bell"></i> التنبيهات العاجلة
+                </h2>
+                
+                <div class="alert-item">
+                    <div class="alert-icon icon-high">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <div class="alert-content">
+                        <div class="alert-title">استخدام متعدد لكود هدية</div>
+                        <div class="alert-meta">
+                            <span>المستخدم: أحمد123</span>
+                            <span>IP: 192.168.1.100</span>
+                            <span>منذ 5 دقائق</span>
+                        </div>
+                        <p>محاولة استخدام كود SUMMER50 من جهاز متعدد</p>
+                    </div>
+                    <div class="alert-actions">
+                        <button class="btn btn-block" onclick="blockUser('أحمد123')">حظر</button>
+                        <button class="btn btn-review" onclick="reviewCase('أحمد123')">مراجعة</button>
+                    </div>
+                </div>
+
+                <div class="alert-item">
+                    <div class="alert-icon icon-high">
+                        <i class="fas fa-user-times"></i>
+                    </div>
+                    <div class="alert-content">
+                        <div class="alert-title">حسابات متعددة من نفس الجهاز</div>
+                        <div class="alert-meta">
+                            <span>الجهاز: iPhone13,3</span>
+                            <span>5 حسابات</span>
+                            <span>منذ 15 دقيقة</span>
+                        </div>
+                        <p>اكتشاف 5 حسابات نشطة من نفس البصمة الرقمية</p>
+                    </div>
+                    <div class="alert-actions">
+                        <button class="btn btn-block" onclick="blockDevice('iPhone13,3')">حظر الجهاز</button>
+                        <button class="btn btn-review" onclick="reviewCase('أجهزة متعددة')">مراجعة</button>
+                    </div>
+                </div>
+
+                <div class="alert-item">
+                    <div class="alert-icon icon-medium">
+                        <i class="fas fa-tachometer-alt"></i>
+                    </div>
+                    <div class="alert-content">
+                        <div class="alert-title">نشاط غير طبيعي في المهام</div>
+                        <div class="alert-meta">
+                            <span>المستخدم: محمد456</span>
+                            <span>38 مهمة في ساعة</span>
+                            <span>منذ 30 دقيقة</span>
+                        </div>
+                        <p>إكمال مهام بسرعة غير طبيعية</p>
+                    </div>
+                    <div class="alert-actions">
+                        <button class="btn btn-review" onclick="reviewCase('محمد456')">مراجعة</button>
+                        <button class="btn btn-ignore" onclick="ignoreAlert(this)">تجاهل</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- الإحصائيات -->
+            <div class="stats-section">
+                <div class="stat-card">
+                    <h3>أنماط الغش الشائعة</h3>
+                    <div style="margin-top: 1rem;">
+                        <div style="display: flex; justify-content: between; margin-bottom: 0.5rem;">
+                            <span>أكواد مكررة</span>
+                            <span style="color: var(--danger-color);">65%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill progress-high"></div>
+                        </div>
+                    </div>
+                    <div style="margin-top: 1rem;">
+                        <div style="display: flex; justify-content: between; margin-bottom: 0.5rem;">
+                            <span>حسابات متعددة</span>
+                            <span style="color: var(--warning-color);">45%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill progress-medium"></div>
+                        </div>
+                    </div>
+                    <div style="margin-top: 1rem;">
+                        <div style="display: flex; justify-content: between; margin-bottom: 0.5rem;">
+                            <span>بوتات تلقائية</span>
+                            <span style="color: var(--success-color);">20%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill progress-low"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <h3>الإجراءات الوقائية</h3>
+                    <div style="margin-top: 1rem;">
+                        <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1rem;">
+                            <i class="fas fa-check-circle" style="color: var(--success-color);"></i>
+                            <span>التحقق من البريد الإلكتروني</span>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1rem;">
+                            <i class="fas fa-check-circle" style="color: var(--success-color);"></i>
+                            <span>تتبع البصمة الرقمية</span>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1rem;">
+                            <i class="fas fa-check-circle" style="color: var(--success-color);"></i>
+                            <span>مراقبة أنماط الاستخدام</span>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 0.5rem;">
+                            <i class="fas fa-clock" style="color: var(--warning-color);"></i>
+                            <span>التحقق بخطوتين (قيد التطوير)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- المستخدمون المشبوهون -->
+        <div class="suspicious-users">
+            <h2 style="margin-bottom: 1.5rem; color: var(--primary-color);">
+                <i class="fas fa-user-secret"></i> المستخدمون المشبوهون
+            </h2>
+            
+            <table class="user-table">
+                <thead>
+                    <tr>
+                        <th>المستخدم</th>
+                        <th>البريد الإلكتروني</th>
+                        <th>مستوى الخطورة</th>
+                        <th>نشاط مشبوه</th>
+                        <th>الإجراءات</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>أحمد123</td>
+                        <td>ahmed123@email.com</td>
+                        <td><span class="risk-badge risk-high">مرتفع</span></td>
+                        <td>استخدام أكواد متعددة من IP واحد</td>
+                        <td>
+                            <button class="btn btn-block" style="padding: 0.25rem 0.5rem; font-size: 0.8rem;">حظر</button>
+                            <button class="btn btn-review" style="padding: 0.25rem 0.5rem; font-size: 0.8rem;">مراقبة</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>محمد456</td>
+                        <td>mohamed456@email.com</td>
+                        <td><span class="risk-badge risk-medium">متوسط</span></td>
+                        <td>إكمال مهام بسرعة غير طبيعية</td>
+                        <td>
+                            <button class="btn btn-review" style="padding: 0.25rem 0.5rem; font-size: 0.8rem;">مراقبة</button>
+                            <button class="btn" style="padding: 0.25rem 0.5rem; font-size: 0.8rem; background: #6B7280; color: white;">تجاهل</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>سارة789</td>
+                        <td>sara789@email.com</td>
+                        <td><span class="risk-badge risk-low">منخفض</span></td>
+                        <td>طلبات متكررة في وقت قصير</td>
+                        <td>
+                            <button class="btn btn-review" style="padding: 0.25rem 0.5rem; font-size: 0.8rem;">مراقبة</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        // نظام كشف الغش
+        const fraudDetectionSystem = {
+            alerts: [],
+            blockedUsers: [],
+            suspiciousActivities: [],
+
+            blockUser: function(username) {
+                this.blockedUsers.push({
+                    username,
+                    timestamp: new Date().toLocaleString('ar-EG'),
+                    reason: 'نشاط مشبوه'
+                });
+                
+                this.showLordMessage(`تم حظر المستخدم ${username}`, 'block');
+                this.removeUserAlerts(username);
+            },
+
+            blockDevice: function(deviceId) {
+                this.showLordMessage(`تم حظر الجهاز ${deviceId}`, 'block');
+                
+                // إزالة جميع التنبيهات المرتبطة بهذا الجهاز
+                document.querySelectorAll('.alert-item').forEach(alert => {
+                    if (alert.textContent.includes(deviceId)) {
+                        alert.style.opacity = '0';
+                        setTimeout(() => alert.remove(), 300);
+                    }
+                });
+            },
+
+            reviewCase: function(caseId) {
+                this.showLordMessage(`جاري مراجعة الحالة: ${caseId}`, 'review');
+                
+                // محاكاة فتح نافذة المراجعة
+                setTimeout(() => {
+                    alert(`اللورد: جاري تحميل تفاصيل المراجعة لـ ${caseId}... 📊\n\nسيتم فتح لوحة المراجعة المتقدمة في النسخة النهائية.`);
+                }, 1000);
+            },
+
+            ignoreAlert: function(button) {
+                const alertItem = button.closest('.alert-item');
+                alertItem.style.opacity = '0';
+                setTimeout(() => alertItem.remove(), 300);
+                
+                this.showLordMessage("تم تجاهل التنبيه", 'ignore');
+            },
+
+            removeUserAlerts: function(username) {
+                document.querySelectorAll('.alert-item').forEach(alert => {
+                    if (alert.textContent.includes(username)) {
+                        alert.style.opacity = '0';
+                        setTimeout(() => alert.remove(), 300);
+                    }
+                });
+            },
+
+            showLordMessage: function(action, type) {
+                const lordMessage = document.querySelector('.lord-message p');
+                const originalMessage = lordMessage.textContent;
+                
+                const messages = {
+                    block: [
+                        "حظر ناجح! النظام أصبح أكثر أماناً! 🛡️",
+                        "تم الحظر! نحمي المجتمع من المخالفين! ⚔️",
+                        "إجراء وقائي ممتاز! الأمان أولوية! 🔒"
+                    ],
+                    review: [
+                        "مراجعة دقيقة! هذا يضمن عدالة النظام! ⚖️",
+                        "تحقيق شامل! الحقيقة تظهر بالتدقيق! 🔍",
+                        "إدارة حكيمة! المراجعة تحل المشكلات! 💫"
+                    ],
+                    ignore: [
+                        "تجاهل مدروس! ليس كل نشاط مشبوه ضار! 🤔",
+                        "حكمة في القرار! التوازن مطلوب! ⚖️",
+                        "مرونة في الإدارة! النظام يحتاج للذكاء! 🧠"
+                    ]
+                };
+
+                const randomMessage = messages[type][Math.floor(Math.random() * messages[type].length)];
+                lordMessage.textContent = `اللورد: ${randomMessage}`;
+                
+                setTimeout(() => {
+                    lordMessage.textContent = originalMessage;
+                }, 5000);
+            },
+
+            updateStats: function() {
+                // تحديث الإحصائيات في الوقت الحقيقي
+                const activeThreats = document.querySelectorAll('.alert-item').length;
+                const suspiciousUsers = document.querySelectorAll('.user-table tbody tr').length;
+                
+                document.querySelectorAll('.stat-number')[1].textContent = activeThreats;
+                document.querySelectorAll('.stat-number')[2].textContent = suspiciousUsers;
+            }
+        };
+
+        // وظائف العمليات
+        function blockUser(username) {
+            if (confirm(`هل أنت متأكد من حظر المستخدم "${username}"؟`)) {
+                fraudDetectionSystem.blockUser(username);
+            }
+        }
+
+        function blockDevice(deviceId) {
+            if (confirm(`هل أنت متأكد من حظر الجهاز "${deviceId}"؟`)) {
+                fraudDetectionSystem.blockDevice(deviceId);
+            }
+        }
+
+        function reviewCase(caseId) {
+            fraudDetectionSystem.reviewCase(caseId);
+        }
+
+        function ignoreAlert(button) {
+            fraudDetectionSystem.ignoreAlert(button);
+        }
+
+        // محاكاة وصول تنبيهات جديدة
+        document.addEventListener('DOMContentLoaded', function() {
+            setInterval(() => {
+                const alertsContainer = document.querySelector('.alerts-section');
+                const alertCount = alertsContainer.querySelectorAll('.alert-item').length;
+                
+                if (alertCount < 5 && Math.random() > 0.7) {
+                    const newAlert = document.createElement('div');
+                    newAlert.className = 'alert-item';
+                    newAlert.innerHTML = `
+                        <div class="alert-icon icon-medium">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="alert-content">
+                            <div class="alert-title">نشاط غير عادي</div>
+                            <div class="alert-meta">
+                                <span>مستخدم جديد</span>
+                                <span>منذ لحظات</span>
+                            </div>
+                            <p>اكتشاف نمط استخدام غير معتاد</p>
+                        </div>
+                        <div class="alert-actions">
+                            <button class="btn btn-review" onclick="reviewCase('نشاط جديد')">مراجعة</button>
+                            <button class="btn btn-ignore" onclick="ignoreAlert(this)">تجاهل</button>
+                        </div>
+                    `;
+                    
+                    alertsContainer.appendChild(newAlert);
+                    fraudDetectionSystem.updateStats();
+                    
+                    // إشعار اللورد
+                    const lordMessage = document.querySelector('.lord-message p');
+                    lordMessage.textContent = "اللورد: تنبيه جديد! نظام كشف الغش يعمل بكفاءة! 🔔";
+                }
+            }, 15000);
+        });
+    </script>
+</body>
+</html>

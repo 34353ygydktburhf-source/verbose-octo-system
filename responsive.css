@@ -1,0 +1,384 @@
+/* css/responsive.css */
+/* نظام التصميم المتجاوب لجميع الشاشات */
+
+/* شاشات كبيرة (1200px فما فوق) */
+@media (min-width: 1200px) {
+    .container {
+        max-width: 1140px;
+    }
+    
+    .games-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+    
+    .tasks-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* أجهزة اللابتوب (992px - 1199px) */
+@media (max-width: 1199px) and (min-width: 992px) {
+    .container {
+        max-width: 960px;
+    }
+    
+    .games-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    
+    .tasks-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .sidebar {
+        width: 220px;
+    }
+    
+    .main-content {
+        margin-right: 220px;
+    }
+}
+
+/* أجهزة اللابتوب الصغيرة والأجهزة اللوحية (768px - 991px) */
+@media (max-width: 991px) and (min-width: 768px) {
+    .container {
+        max-width: 720px;
+    }
+    
+    .header-content {
+        flex-wrap: wrap;
+        gap: 1rem;
+    }
+    
+    .nav-links {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .games-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .tasks-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    /* لوحة التحكم - الوضع المتجاوب */
+    .admin-container {
+        flex-direction: column;
+    }
+    
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: static;
+    }
+    
+    .main-content {
+        margin-right: 0;
+    }
+    
+    .sidebar.active {
+        height: 100vh;
+    }
+    
+    .mobile-menu-toggle {
+        display: block;
+        position: fixed;
+        top: 1rem;
+        left: 1rem;
+        z-index: 1001;
+    }
+}
+
+/* الأجهزة اللوحية الصغيرة والهواتف الكبيرة (576px - 767px) */
+@media (max-width: 767px) and (min-width: 576px) {
+    .container {
+        max-width: 540px;
+        padding: 0 15px;
+    }
+    
+    .hero h2 {
+        font-size: 2rem;
+    }
+    
+    .hero p {
+        font-size: 1.1rem;
+    }
+    
+    .games-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .tasks-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .lord-section {
+        flex-direction: column;
+        text-align: center;
+        gap: 1rem;
+    }
+    
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .rewards-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    /* التنقل في الهواتف */
+    .nav-links {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    
+    .nav-links a {
+        justify-content: center;
+        text-align: center;
+    }
+    
+    .user-actions {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+}
+
+/* الهواتف الصغيرة (أقل من 576px) */
+@media (max-width: 575px) {
+    .container {
+        padding: 0 10px;
+    }
+    
+    .hero {
+        padding: 2rem 0;
+    }
+    
+    .hero h2 {
+        font-size: 1.8rem;
+    }
+    
+    .hero p {
+        font-size: 1rem;
+    }
+    
+    .games-grid,
+    .tasks-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .rewards-container {
+        grid-template-columns: 1fr;
+    }
+    
+    .footer-content {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+    
+    /* تحسين النماذج للهواتف */
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+    
+    .admin-form {
+        padding: 1rem;
+    }
+    
+    /* تحسين الجداول للهواتف */
+    .data-table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+    
+    /* تحسين الأزرار للهواتف */
+    .btn {
+        padding: 0.75rem 1rem;
+        font-size: 0.9rem;
+    }
+    
+    .tour-actions {
+        flex-direction: column;
+    }
+}
+
+/* تحسينات خاصة للشاشات الصغيرة جداً */
+@media (max-width: 380px) {
+    .logo h1 {
+        font-size: 1.2rem;
+    }
+    
+    .hero h2 {
+        font-size: 1.5rem;
+    }
+    
+    .section-title {
+        font-size: 1.2rem;
+    }
+    
+    .task-card,
+    .game-card {
+        padding: 1rem;
+    }
+}
+
+/* التوجيه الأفقي للهواتف */
+@media (max-height: 500px) and (orientation: landscape) {
+    .welcome-tour {
+        align-items: flex-start;
+        padding-top: 1rem;
+    }
+    
+    .tour-container {
+        max-height: 80vh;
+        overflow-y: auto;
+    }
+    
+    .step-content {
+        min-height: 150px;
+    }
+    
+    .hero {
+        padding: 2rem 0;
+    }
+}
+
+/* تحسينات للشاشات عالية الدقة */
+@media (min-resolution: 192dpi) {
+    .lord-avatar {
+        image-rendering: -webkit-optimize-contrast;
+    }
+}
+
+/* تحسينات للوضع الداكن التلقائي */
+@media (prefers-color-scheme: dark) {
+    .auto-dark-mode {
+        --light-color: #2D3748;
+        --dark-color: #1A202C;
+        --text-color: #E2E8F0;
+    }
+}
+
+/* تحسينات للحركة */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* تحسينات للعرض المطبوع */
+@media print {
+    .no-print {
+        display: none !important;
+    }
+    
+    .container {
+        max-width: none;
+    }
+    
+    body {
+        background: white !important;
+        color: black !important;
+    }
+    
+    .card {
+        border: 1px solid #000 !important;
+        box-shadow: none !important;
+    }
+}
+
+/* نظام الشبكة المتجاوب */
+.responsive-grid {
+    display: grid;
+    gap: 1.5rem;
+}
+
+.grid-1 { grid-template-columns: 1fr; }
+.grid-2 { grid-template-columns: repeat(2, 1fr); }
+.grid-3 { grid-template-columns: repeat(3, 1fr); }
+.grid-4 { grid-template-columns: repeat(4, 1fr); }
+
+@media (max-width: 1199px) {
+    .grid-4 { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 991px) {
+    .grid-3,
+    .grid-4 { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 767px) {
+    .grid-2,
+    .grid-3,
+    .grid-4 { grid-template-columns: 1fr; }
+}
+
+/* تحسينات النص للشاشات الصغيرة */
+.responsive-text {
+    font-size: clamp(0.875rem, 2.5vw, 1rem);
+    line-height: 1.5;
+}
+
+.responsive-heading {
+    font-size: clamp(1.5rem, 4vw, 2.5rem);
+}
+
+/* تحسينات الصور */
+.responsive-image {
+    max-width: 100%;
+    height: auto;
+}
+
+.adaptive-image {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+}
+
+/* تحسينات القوائم */
+.responsive-list {
+    display: grid;
+    gap: 0.5rem;
+}
+
+@media (max-width: 767px) {
+    .responsive-list {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* شريط التمرير المخصص */
+.scroll-container {
+    overflow: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--primary-color) #E5E7EB;
+}
+
+.scroll-container::-webkit-scrollbar {
+    width: 6px;
+}
+
+.scroll-container::-webkit-scrollbar-track {
+    background: #E5E7EB;
+    border-radius: 3px;
+}
+
+.scroll-container::-webkit-scrollbar-thumb {
+    background: var(--primary-color);
+    border-radius: 3px;
+}
+
+.scroll-container::-webkit-scrollbar-thumb:hover {
+    background: var(--secondary-color);
+}
